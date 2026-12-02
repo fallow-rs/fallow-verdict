@@ -10,6 +10,9 @@ import {
   flagMetrics,
   kindMetrics,
   kindResolution,
+  rankingAuc,
+  refactorRankings,
+  type CaseAnswers,
 } from "../src/eval/refactor.ts";
 import { isRejected, refactorCasesSchema, type RefactorCase } from "../src/eval/refactor-cases.ts";
 import {
@@ -242,6 +245,11 @@ const entry = (id: string, scores: number[], flat: boolean, coupled: boolean): R
     facts: { flat_total: flat, coupled_helper: coupled },
   }) as RefactorCase;
 
+const scoreOf =
+  (values: Record<string, number | null>) =>
+  (item: RefactorCase): number | null =>
+    values[item.id] ?? null;
+
 describe("refactor evaluation", () => {
   const cases = [
     entry("a", [2, 3], true, true),
@@ -320,6 +328,28 @@ describe("refactor evaluation", () => {
     expect(cases.filter(directFlag(stored, 0.6, 0)).map((item) => item.id)).toEqual(["a"]);
     expect(bestDirectThreshold(cases, stored)).toBe(0.6);
   });
+
+  it("ranks the rejected cases with the area under the ROC curve", () => {
+    expect(rankingAuc(cases, scoreOf({ a: 0.9, b: 0.2, c: 0.1, d: 0.8 }))).toBe(1);
+    expect(rankingAuc(cases, scoreOf({ a: 0.1, b: 0.9, c: 0.8, d: 0.2 }))).toBe(0);
+    expect(rankingAuc(cases, scoreOf({ a: 0.5, b: 0.5, c: 0.5, d: 0.5 }))).toBe(0.5);
+    expect(rankingAuc(cases, scoreOf({ a: 0.9, b: 0.5, c: 0.95, d: 0.5 }))).toBe(0.375);
+    expect(rankingAuc(cases, scoreOf({ a: 0.9, b: 0.2, c: null, d: null }))).toBe(1);
+    expect(rankingAuc(cases, scoreOf({ a: 0.9, d: 0.8 }))).toBeNull();
+  });
+
+  it("takes each ranking score as the mean over the calls that answered", () => {
+    const kind = new Map([["a", [answers({ helper_writes_caller_state: 0.8 }), null, REDUCED]]]);
+    const direct = new Map([["a", [easier(0.6), easier(0.8)]]]);
+    const scores = refactorRankings(kind, direct);
+    const [first] = cases;
+    const of = (name: string): number | null | undefined => first && scores[name]?.(first);
+    expect(of("helper_writes_caller_state")).toBeCloseTo(0.45);
+    expect(of("caller_decodes_return")).toBeCloseTo(0.1);
+    expect(of("coupling_and_own_task")).toBeCloseTo((0.45 + 0.3) / 2);
+    expect(of("direct")).toBeCloseTo(0.3);
+    expect(scores.direct?.(entry("z", [1], true, true))).toBeNull();
+  });
 });
 
 describe("refactor evaluation set", () => {
@@ -355,5 +385,33 @@ describe("refactor evaluation set", () => {
       direct: questionSetHash(REFACTOR_DIRECT_QUESTIONS),
     });
     expect(frozen.policy).toEqual(DEFAULT_REFACTOR_POLICY);
+  });
+
+  it.each([
+    ["development", [0.79, 0.7, 0.96, 0.74]],
+    ["holdout", [0.72, 0.38, 0.64, 0.84]],
+  ])("gives the rankings of docs/refactor.md for the %s set", (split, expected) => {
+    const stored = (questions: string): CaseAnswers => {
+      const { observations } = read(`results/${split}-${questions}.json`) as {
+        observations: { id: string; call: number; answers: Record<string, Answer> | null }[];
+      };
+      const byCase = new Map<string, (Record<string, Answer> | null)[]>();
+      for (const item of observations)
+        byCase.set(item.id, [...(byCase.get(item.id) ?? []), item.answers]);
+      return byCase;
+    };
+    const candidates = cases.filter(
+      (item) => item.split === split && item.cleared && isRefactorCandidate(item.facts),
+    );
+    const scores = refactorRankings(stored("kind"), stored("direct"));
+    const rounded = Object.values(scores).map((score) =>
+      Number(rankingAuc(candidates, score)?.toFixed(2)),
+    );
+    expect(rounded).toEqual(expected);
+    expect(read(`results/${split}-score.json`)).toMatchObject({
+      ranking: Object.fromEntries(
+        Object.entries(scores).map(([name, score]) => [name, rankingAuc(candidates, score)]),
+      ),
+    });
   });
 });

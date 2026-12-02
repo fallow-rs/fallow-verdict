@@ -156,3 +156,57 @@ export const bestDirectThreshold = (
   }
   return best.threshold;
 };
+
+/** The mean of one noul answer over the calls that gave it. Null when no call gave it. */
+const meanAnswer = (answers: CaseAnswers, id: string, question: string): number | null => {
+  const values = (answers.get(id) ?? []).flatMap((call) => {
+    const value = noulOf(call ?? {}, question);
+    return value === null ? [] : [value];
+  });
+  return values.length === 0 ? null : values.reduce((sum, value) => sum + value, 0) / values.length;
+};
+
+type Score = (entry: RefactorCase) => number | null;
+
+const inverse = (value: number | null): number | null => (value === null ? null : 1 - value);
+
+/**
+ * The scores that `docs/refactor.md` reports as rankings. A higher score means "more likely
+ * rejected". They describe a result. No threshold comes from them.
+ */
+export const refactorRankings = (kind: CaseAnswers, direct: CaseAnswers): Record<string, Score> => {
+  const coupling: Score = (entry) => {
+    const writes = meanAnswer(kind, entry.id, "helper_writes_caller_state");
+    const decodes = meanAnswer(kind, entry.id, "caller_decodes_return");
+    return writes === null || decodes === null ? null : Math.max(writes, decodes);
+  };
+  return {
+    helper_writes_caller_state: (entry) => meanAnswer(kind, entry.id, "helper_writes_caller_state"),
+    caller_decodes_return: (entry) => meanAnswer(kind, entry.id, "caller_decodes_return"),
+    coupling_and_own_task: (entry) => {
+      const coupled = coupling(entry);
+      const fragment = inverse(meanAnswer(kind, entry.id, "helper_own_task"));
+      return coupled === null || fragment === null ? null : (coupled + fragment) / 2;
+    },
+    direct: (entry) => inverse(meanAnswer(direct, entry.id, "easier_to_understand")),
+  };
+};
+
+/**
+ * The area under the ROC curve of a score for the label "rejected": the share of the pairs of one
+ * rejected case and one other case where the rejected case has the higher score. A tie counts as
+ * a half. A case without a score is left out. Null when one of the two groups is empty.
+ */
+export const rankingAuc = (cases: readonly RefactorCase[], score: Score): number | null => {
+  const scored = cases.flatMap((entry) => {
+    const value = score(entry);
+    return value === null ? [] : [{ value, rejected: isRejected(entry) }];
+  });
+  const rejected = scored.filter((row) => row.rejected);
+  const others = scored.filter((row) => !row.rejected);
+  let wins = 0;
+  for (const high of rejected)
+    for (const low of others)
+      wins += high.value > low.value ? 1 : high.value === low.value ? 0.5 : 0;
+  return share(wins, rejected.length * others.length);
+};

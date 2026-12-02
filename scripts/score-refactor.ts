@@ -10,6 +10,8 @@ import {
   FACT_BASELINES,
   flagMetrics,
   kindMetrics,
+  rankingAuc,
+  refactorRankings,
   type CaseAnswers,
 } from "../src/eval/refactor.ts";
 import { refactorCasesSchema } from "../src/eval/refactor-cases.ts";
@@ -96,6 +98,13 @@ const result = {
     "both-facts": flagMetrics(cases, FACT_BASELINES["both-facts"]),
     direct: { maxEasier: directThreshold, runs: directRuns },
   },
+  /** The area under the ROC curve of each score for the label "rejected", over all calls. */
+  ranking: Object.fromEntries(
+    Object.entries(refactorRankings(kind.answers, direct.answers)).map(([name, score]) => [
+      name,
+      rankingAuc(cases, score),
+    ]),
+  ),
   cost: {
     kindTokensPerCall: Math.round(tokensPerCall(kind.file)),
     directTokensPerCall: Math.round(tokensPerCall(direct.file)),
