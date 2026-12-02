@@ -177,11 +177,12 @@ The whole evaluation, with the development runs, cost about 0.25 US dollars.
 - The development result did not hold. The combination of coupling and `helper_own_task` ranks
   the rejected candidates with an AUC of 0.96 on the development set and 0.64 on the holdout.
   (The holdout AUC values in this section were computed after the holdout run. They describe the
-  result. They select nothing.)
+  result. They select nothing. `eval:refactor:score` gives them in the field `ranking`.)
 - No single answer is stable. `helper_writes_caller_state` is the best one: AUC 0.79 and 0.72.
   `caller_decodes_return` falls from 0.70 to 0.38: on the holdout, reviewers kept most refactors
   where the caller checks a helper result.
-- The answer to the direct question ranks the holdout well (AUC 0.84), but almost all its values
+- The answer to the direct question ranks the holdout well (AUC 0.84, against 0.74 on the
+  development set), but almost all its values
   are between 0.5 and 0.85. The frozen threshold finds 3 or 4 of 11 rejected refactors.
 - The answers are close to deterministic. The standard deviation of one answer over 6 calls is
   about 0.01. A second call disagrees only for a case next to a threshold.

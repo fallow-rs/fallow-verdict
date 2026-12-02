@@ -105,6 +105,12 @@
       ]
     }
   },
+  "ranking": {
+    "helper_writes_caller_state": 0.7222222222222222,
+    "caller_decodes_return": 0.3787878787878788,
+    "coupling_and_own_task": 0.6414141414141414,
+    "direct": 0.8434343434343434
+  },
   "cost": {
     "kindTokensPerCall": 3117,
     "directTokensPerCall": 2356,
