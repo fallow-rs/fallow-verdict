@@ -1,0 +1,4228 @@
+{
+  "schema_version": "fallow-verdict-refactor-eval/v1",
+  "startedAt": "2026-12-02T09:29:05.813Z",
+  "split": "development",
+  "scope": "cleared",
+  "questions": "direct",
+  "question_hash": "c947917a06aac818482e7f90267ac76f05a91bb71813034199e4ada2e14e9546",
+  "model": "jev-1.13.0",
+  "calls": 6,
+  "cases": 54,
+  "inputTokens": 698658,
+  "costUsd": 0.029343636000000003,
+  "errors": 0,
+  "observations": [
+    {
+      "id": "j01",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 2457,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.23
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j01",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 2457,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.23
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j01",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 2457,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.25
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j01",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 2457,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.25
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j01",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 2457,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.24
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j01",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 2457,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.27
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j03",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 2971,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.82
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j03",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 2971,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.82
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j03",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 2971,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.83
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j03",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 2971,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.83
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j03",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 2971,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.82
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j03",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 2971,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.83
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j05",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 1773,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.77
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j05",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 1773,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.75
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j05",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 1773,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.76
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j05",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 1773,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.76
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j05",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 1773,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.75
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j05",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 1773,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.76
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j06",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 1810,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.78
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j06",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 1810,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.77
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j06",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 1810,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.79
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j06",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 1810,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.77
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j06",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 1810,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.77
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j06",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 1810,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.78
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j07",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 3090,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.81
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j07",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 3090,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.8
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j07",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 3090,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.8
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j07",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 3090,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.81
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j07",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 3090,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.8
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j07",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 3090,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.81
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j09",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 1435,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.77
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j09",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 1435,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.76
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j09",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 1435,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.77
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j09",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 1435,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.76
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j09",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 1435,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.77
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j09",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 1435,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.76
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j10",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 2438,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.63
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j10",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 2438,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.61
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j10",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 2438,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.64
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j10",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 2438,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.63
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j10",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 2438,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.6
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j10",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 2438,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.61
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j11",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 2600,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.74
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j11",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 2600,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.76
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j11",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 2600,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.75
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j11",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 2600,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.74
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j11",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 2600,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.75
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j11",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 2600,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.73
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j12",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 1585,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.69
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j12",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 1585,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.7
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j12",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 1585,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.69
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j12",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 1585,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.69
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j12",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 1585,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.68
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j12",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 1585,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.69
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j13",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 2779,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.82
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j13",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 2779,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.83
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j13",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 2779,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.81
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j13",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 2779,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.81
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j13",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 2779,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.81
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j13",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 2779,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.83
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j14",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 2495,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.78
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j14",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 2495,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.77
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j14",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 2495,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.77
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j14",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 2495,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.78
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j14",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 2495,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.78
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j14",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 2495,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.78
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j15",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 1888,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.8
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j15",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 1888,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.8
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j15",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 1888,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.8
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j15",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 1888,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.79
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j15",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 1888,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.8
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j15",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 1888,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.8
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j16",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 2476,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.78
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j16",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 2476,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.76
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j16",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 2476,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.77
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j16",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 2476,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.77
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j16",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 2476,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.76
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j16",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 2476,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.77
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j17",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 1504,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.79
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j17",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 1504,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.79
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j17",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 1504,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.79
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j17",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 1504,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.78
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j17",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 1504,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.79
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j17",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 1504,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.79
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j18",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 1974,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.79
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j18",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 1974,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.78
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j18",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 1974,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.77
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j18",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 1974,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.78
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j18",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 1974,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.77
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j18",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 1974,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.78
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j21",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 3028,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.71
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j21",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 3028,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.71
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j21",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 3028,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.71
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j21",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 3028,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.71
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j21",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 3028,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.74
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j21",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 3028,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.72
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j22",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 1656,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.71
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j22",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 1656,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.73
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j22",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 1656,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.7
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j22",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 1656,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.71
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j22",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 1656,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.7
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j22",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 1656,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.7
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j23",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 1349,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.58
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j23",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 1349,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.6
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j23",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 1349,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.57
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j23",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 1349,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.59
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j23",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 1349,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.6
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j23",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 1349,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.61
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j24",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 1474,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.74
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j24",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 1474,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.74
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j24",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 1474,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.73
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j24",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 1474,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.74
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j24",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 1474,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.73
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j24",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 1474,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.72
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j25",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 4041,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.56
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j25",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 4041,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.53
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j25",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 4041,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.55
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j25",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 4041,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.54
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j25",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 4041,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.56
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j25",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 4041,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.55
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j26",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 1739,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.78
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j26",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 1739,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.78
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j26",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 1739,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.77
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j26",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 1739,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.77
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j26",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 1739,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.78
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j26",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 1739,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.77
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j27",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 2417,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.74
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j27",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 2417,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.72
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j27",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 2417,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.73
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j27",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 2417,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.73
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j27",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 2417,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.73
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j27",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 2417,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.73
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j28",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 2237,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.56
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j28",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 2237,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.52
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j28",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 2237,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.54
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j28",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 2237,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.52
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j28",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 2237,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.51
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j28",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 2237,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.58
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j29",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 1019,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.73
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j29",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 1019,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.73
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j29",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 1019,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.74
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j29",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 1019,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.74
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j29",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 1019,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.73
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j29",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 1019,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.73
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j30",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 1542,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.73
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j30",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 1542,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.73
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j30",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 1542,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.73
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j30",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 1542,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.73
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j30",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 1542,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.73
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j30",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 1542,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.73
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j31",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 3495,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.74
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j31",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 3495,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.73
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j31",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 3495,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.71
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j31",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 3495,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.73
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j31",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 3495,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.73
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j31",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 3495,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.72
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j32",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 1076,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.77
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j32",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 1076,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.77
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j32",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 1076,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.79
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j32",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 1076,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.79
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j32",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 1076,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.77
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j32",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 1076,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.78
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j33",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 2076,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.79
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j33",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 2076,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.78
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j33",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 2076,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.78
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j33",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 2076,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.78
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j33",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 2076,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.78
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j33",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 2076,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.78
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j34",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 1665,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.77
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j34",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 1665,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.76
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j34",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 1665,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.76
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j34",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 1665,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.74
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j34",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 1665,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.76
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j34",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 1665,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.75
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j35",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 1472,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.64
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j35",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 1472,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.6
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j35",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 1472,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.63
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j35",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 1472,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.57
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j35",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 1472,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.6
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j35",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 1472,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.64
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j36",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 1750,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.77
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j36",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 1750,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.78
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j36",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 1750,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.77
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j36",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 1750,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.77
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j36",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 1750,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.76
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j36",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 1750,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.75
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j39",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 3312,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.76
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j39",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 3312,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.77
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j39",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 3312,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.76
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j39",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 3312,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.77
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j39",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 3312,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.77
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j39",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 3312,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.76
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j40",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 1800,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.74
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j40",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 1800,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.74
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j40",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 1800,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.74
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j40",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 1800,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.75
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j40",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 1800,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.74
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j40",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 1800,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.75
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j41",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 3356,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.71
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j41",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 3356,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.69
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j41",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 3356,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.71
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j41",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 3356,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.7
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j41",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 3356,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.7
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j41",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 3356,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.69
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j42",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 1964,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.76
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j42",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 1964,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.75
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j42",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 1964,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.74
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j42",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 1964,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.76
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j42",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 1964,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.76
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j42",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 1964,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.74
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j43",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 1696,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.78
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j43",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 1696,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.77
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j43",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 1696,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.78
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j43",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 1696,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.77
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j43",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 1696,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.78
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j43",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 1696,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.78
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j44",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 2322,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.74
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j44",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 2322,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.74
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j44",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 2322,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.75
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j44",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 2322,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.75
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j44",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 2322,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.75
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j44",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 2322,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.76
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j45",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 1671,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.78
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j45",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 1671,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.8
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j45",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 1671,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.79
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j45",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 1671,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.79
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j45",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 1671,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.79
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j45",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 1671,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.79
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j47",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 1623,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.75
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j47",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 1623,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.76
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j47",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 1623,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.71
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j47",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 1623,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.72
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j47",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 1623,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.76
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j47",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 1623,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.77
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j51",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 2969,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.75
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j51",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 2969,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.75
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j51",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 2969,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.75
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j51",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 2969,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.76
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j51",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 2969,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.75
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j51",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 2969,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.76
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j53",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 3049,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.81
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j53",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 3049,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.81
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j53",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 3049,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.8
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j53",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 3049,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.8
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j53",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 3049,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.8
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j53",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 3049,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.81
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j54",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 2866,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.75
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j54",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 2866,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.76
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j54",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 2866,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.76
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j54",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 2866,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.76
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j54",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 2866,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.77
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j54",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 2866,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.75
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j55",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 1281,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.69
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j55",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 1281,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.68
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j55",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 1281,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.68
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j55",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 1281,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.68
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j55",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 1281,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.67
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j55",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 1281,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.67
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j56",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 1562,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.71
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j56",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 1562,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.73
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j56",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 1562,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.71
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j56",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 1562,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.72
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j56",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 1562,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.72
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j56",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 1562,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.73
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j57",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 2325,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.71
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j57",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 2325,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.71
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j57",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 2325,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.7
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j57",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 2325,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.71
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j57",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 2325,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.7
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j57",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 2325,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.71
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j58",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 1942,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.77
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j58",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 1942,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.77
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j58",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 1942,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.76
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j58",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 1942,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.77
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j58",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 1942,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.78
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j58",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 1942,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.77
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j59",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 1867,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.79
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j59",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 1867,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.78
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j59",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 1867,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.79
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j59",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 1867,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.78
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j59",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 1867,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.79
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j59",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 1867,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.79
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j60",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 1389,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.75
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j60",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 1389,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.76
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j60",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 1389,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.76
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j60",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 1389,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.76
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j60",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 1389,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.76
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j60",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 1389,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.74
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j61",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 1926,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.69
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j61",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 1926,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.69
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j61",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 1926,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.69
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j61",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 1926,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.68
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j61",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 1926,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.69
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j61",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 1926,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.69
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j62",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 2762,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.77
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j62",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 2762,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.77
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j62",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 2762,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.76
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j62",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 2762,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.77
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j62",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 2762,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.75
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j62",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 2762,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.77
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j63",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 1872,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.62
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j63",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 1872,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.62
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j63",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 1872,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.61
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j63",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 1872,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.64
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j63",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 1872,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.65
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j63",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 1872,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.64
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j67",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 2833,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.75
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j67",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 2833,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.76
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j67",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 2833,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.74
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j67",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 2833,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.76
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j67",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 2833,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.76
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j67",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 2833,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.76
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j68",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 1817,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.66
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j68",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 1817,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.66
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j68",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 1817,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.66
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j68",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 1817,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.65
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j68",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 1817,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.64
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j68",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 1817,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.66
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j69",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 2928,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.74
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j69",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 2928,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.76
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j69",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 2928,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.74
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j69",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 2928,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.74
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j69",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 2928,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.74
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "j69",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 2928,
+      "answers": {
+        "easier_to_understand": {
+          "type": "noul",
+          "probability": 0.74
+        }
+      },
+      "error": null
+    }
+  ]
+}

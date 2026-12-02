@@ -6,3 +6,4 @@ coverage/
 .env.*
 *.tgz
 .trigger-tree/
+eval/refactor/local/
