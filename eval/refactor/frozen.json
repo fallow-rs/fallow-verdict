@@ -1,0 +1,31 @@
+{
+  "schema_version": "fallow-verdict-refactor-freeze/v1",
+  "frozen": "2026-12-02, after the development runs and before the first holdout call",
+  "model": "jev-1.13.0",
+  "label": "All reviewers gave a score of 3 or less.",
+  "cases": "The holdout cases with `cleared: true` and one of the two facts (`flat_total` or `coupled_helper`).",
+  "calls": 6,
+  "runs": "Three runs. Run n uses calls 2n and 2n+1 of each case.",
+  "question_hashes": {
+    "kind": "9ac4922bca1b3c3a80b9cd057d284aa9690f7cf25a13f53ba9b1abda576eda13",
+    "direct": "c947917a06aac818482e7f90267ac76f05a91bb71813034199e4ada2e14e9546"
+  },
+  "policy": {
+    "relocatedMinCoupling": 0.8,
+    "relocatedMaxOwnTask": 0.6,
+    "reducedMinBranchRemoved": 0.7,
+    "reducedMaxCoupling": 0.5,
+    "reducedMinOwnTask": 0.6,
+    "tamperingMax": 0.5
+  },
+  "baselines": {
+    "one-of-two-facts": "Each candidate is flagged.",
+    "both-facts": "`flat_total` and `coupled_helper`.",
+    "direct": {
+      "question": "easier_to_understand",
+      "maxEasier": 0.66,
+      "rule": "Flagged when both calls of a run give a probability at or below `maxEasier`."
+    }
+  },
+  "ship_rule": "The kind earns its place when its precision and its recall for `relocated` are both at or above those of `both-facts` and of `direct` in each run, one of the two is higher, and no rejected case is `reduced`."
+}

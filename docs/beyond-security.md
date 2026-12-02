@@ -94,6 +94,9 @@ Each skill uses Fallow to find the candidates and fallow-verdict to judge them.
 Exact clones skip the verdict because they need no judgment. A complexity-reduction skill is not
 in the set, because tests check behavior better than a model estimate.
 
+A kind that judges whether a refactor reduced complexity or only moved it was evaluated and not
+shipped; see [refactor.md](refactor.md).
+
 Every skill follows one loop:
 
 1. Run Fallow on the scope.

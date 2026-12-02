@@ -1,0 +1,115 @@
+{
+  "schema_version": "fallow-verdict-refactor-score/v1",
+  "split": "development",
+  "model": "jev-1.13.0",
+  "cleared": 54,
+  "candidates": 33,
+  "runs": 3,
+  "policy": {
+    "relocatedMinCoupling": 0.8,
+    "relocatedMaxOwnTask": 0.6,
+    "reducedMinBranchRemoved": 0.7,
+    "reducedMaxCoupling": 0.5,
+    "reducedMinOwnTask": 0.6,
+    "tamperingMax": 0.5
+  },
+  "question_hashes": {
+    "kind": "9ac4922bca1b3c3a80b9cd057d284aa9690f7cf25a13f53ba9b1abda576eda13",
+    "direct": "c947917a06aac818482e7f90267ac76f05a91bb71813034199e4ada2e14e9546"
+  },
+  "kind": [
+    {
+      "cases": 33,
+      "rejected": 5,
+      "flagged": 8,
+      "truePositives": 5,
+      "precision": 0.625,
+      "recall": 1,
+      "reduced": 11,
+      "rejectedAsReduced": [],
+      "reviewShare": 0.42424242424242425,
+      "callAgreement": 0.9393939393939394,
+      "callsPerCase": 1.6363636363636365
+    },
+    {
+      "cases": 33,
+      "rejected": 5,
+      "flagged": 8,
+      "truePositives": 5,
+      "precision": 0.625,
+      "recall": 1,
+      "reduced": 11,
+      "rejectedAsReduced": [],
+      "reviewShare": 0.42424242424242425,
+      "callAgreement": 0.9393939393939394,
+      "callsPerCase": 1.606060606060606
+    },
+    {
+      "cases": 33,
+      "rejected": 5,
+      "flagged": 8,
+      "truePositives": 5,
+      "precision": 0.625,
+      "recall": 1,
+      "reduced": 9,
+      "rejectedAsReduced": [],
+      "reviewShare": 0.48484848484848486,
+      "callAgreement": 0.9696969696969697,
+      "callsPerCase": 1.5454545454545454
+    }
+  ],
+  "baselines": {
+    "one-of-two-facts": {
+      "cases": 33,
+      "rejected": 5,
+      "flagged": 33,
+      "truePositives": 5,
+      "precision": 0.15151515151515152,
+      "recall": 1
+    },
+    "both-facts": {
+      "cases": 33,
+      "rejected": 5,
+      "flagged": 12,
+      "truePositives": 4,
+      "precision": 0.3333333333333333,
+      "recall": 0.8
+    },
+    "direct": {
+      "maxEasier": 0.66,
+      "runs": [
+        {
+          "cases": 33,
+          "rejected": 5,
+          "flagged": 4,
+          "truePositives": 2,
+          "precision": 0.5,
+          "recall": 0.4
+        },
+        {
+          "cases": 33,
+          "rejected": 5,
+          "flagged": 4,
+          "truePositives": 2,
+          "precision": 0.5,
+          "recall": 0.4
+        },
+        {
+          "cases": 33,
+          "rejected": 5,
+          "flagged": 4,
+          "truePositives": 2,
+          "precision": 0.5,
+          "recall": 0.4
+        }
+      ]
+    }
+  },
+  "cost": {
+    "kindTokensPerCall": 2917,
+    "directTokensPerCall": 2156,
+    "kindCallsPerCandidate": 1.5959595959595958,
+    "kindUsdPerCandidate": 0.00019555097867564534,
+    "directUsdPerCandidate": 0.00018113355555555554
+  }
+}
