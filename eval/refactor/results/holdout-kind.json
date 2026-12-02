@@ -1,0 +1,8194 @@
+{
+  "schema_version": "fallow-verdict-refactor-eval/v1",
+  "startedAt": "2026-12-02T09:31:18.975Z",
+  "split": "holdout",
+  "scope": "cleared",
+  "questions": "kind",
+  "question_hash": "9ac4922bca1b3c3a80b9cd057d284aa9690f7cf25a13f53ba9b1abda576eda13",
+  "model": "jev-1.13.0",
+  "calls": 6,
+  "cases": 47,
+  "inputTokens": 878874,
+  "costUsd": 0.036912708,
+  "errors": 0,
+  "observations": [
+    {
+      "id": "m01",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 2772,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.63
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.26
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.38
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.22
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.06
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m01",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 2772,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.65
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.29
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.34
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.22
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.06
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m01",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 2772,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.57
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.29
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.4
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.22
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.05
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m01",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 2772,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.67
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.3
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.35
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.21
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.05
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m01",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 2772,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.65
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.29
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.38
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.22
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.06
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m01",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 2772,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.68
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.29
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.34
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.21
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.06
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m02",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 4095,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.16
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.32
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.54
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.36
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.15
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m02",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 4095,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.15
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.34
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.53
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.35
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.17
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m02",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 4095,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.16
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.3
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.55
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.33
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.15
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m02",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 4095,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.16
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.3
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.54
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.36
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.13
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m02",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 4095,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.18
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.33
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.51
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.36
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.15
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m02",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 4095,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.17
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.33
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.5
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.31
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.13
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m03",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 2712,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.67
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.92
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.64
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.3
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m03",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 2712,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.64
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.94
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.61
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.3
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m03",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 2712,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.66
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.93
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.61
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.31
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m03",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 2712,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.68
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.92
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.59
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.3
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m03",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 2712,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.66
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.93
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.6
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.28
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m03",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 2712,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.63
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.92
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.61
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.29
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m06",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 2972,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.09
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.06
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.71
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.18
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.05
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m06",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 2972,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.09
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.06
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.75
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.16
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.06
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m06",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 2972,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.09
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.06
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.7
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.17
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.05
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m06",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 2972,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.09
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.07
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.73
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.17
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.06
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m06",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 2972,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.09
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.06
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.72
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.17
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.06
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m06",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 2972,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.1
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.06
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.72
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.16
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.06
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m08",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 2501,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.1
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.08
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.53
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.19
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.05
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m08",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 2501,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.09
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.08
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.51
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.18
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.05
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m08",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 2501,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.09
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.08
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.56
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.21
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.06
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m08",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 2501,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.09
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.08
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.55
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.22
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.05
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m08",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 2501,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.09
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.07
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.54
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.19
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.05
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m08",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 2501,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.09
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.08
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.54
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.19
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.05
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m11",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 4138,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.15
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.06
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.7
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.18
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.12
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m11",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 4138,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.16
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.06
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.67
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.16
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.11
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m11",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 4138,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.16
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.07
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.69
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.18
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.12
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m11",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 4138,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.17
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.06
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.69
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.17
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.11
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m11",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 4138,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.17
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.06
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.69
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.18
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.12
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m11",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 4138,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.16
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.06
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.68
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.17
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.1
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m14",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 3020,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.16
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.86
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.75
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.28
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m14",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 3020,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.16
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.87
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.75
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.3
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m14",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 3020,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.15
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.87
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.75
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.27
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m14",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 3020,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.14
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.86
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.76
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.29
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m14",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 3020,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.14
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.86
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.76
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.28
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m14",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 3020,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.16
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.88
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.75
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.27
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m16",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 2983,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.83
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.05
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.22
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.68
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.09
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m16",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 2983,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.83
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.05
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.25
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.66
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.08
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m16",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 2983,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.81
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.05
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.23
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.65
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.1
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m16",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 2983,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.84
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.05
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.24
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.66
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.09
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m16",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 2983,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.83
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.05
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.25
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.65
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.08
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m16",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 2983,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.84
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.04
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.23
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.65
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.08
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m17",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 4614,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.97
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.11
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.46
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.16
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.09
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m17",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 4614,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.97
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.1
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.48
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.16
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.09
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m17",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 4614,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.97
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.11
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.46
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.15
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.09
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m17",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 4614,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.97
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.1
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.44
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.15
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.09
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m17",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 4614,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.97
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.1
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.47
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.15
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.1
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m17",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 4614,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.97
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.1
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.46
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.16
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.09
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m20",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 4707,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.35
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.33
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.32
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.54
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m20",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 4707,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.33
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.35
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.3
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.54
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m20",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 4707,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.42
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.3
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.33
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.54
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m20",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 4707,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.36
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.29
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.32
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.54
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m20",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 4707,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.33
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.3
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.35
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.53
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m20",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 4707,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.32
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.33
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.31
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.54
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m21",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 2739,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.87
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.45
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.34
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.36
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.08
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m21",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 2739,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.87
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.44
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.28
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.36
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.09
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m21",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 2739,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.84
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.44
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.3
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.34
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.09
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m21",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 2739,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.85
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.46
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.3
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.37
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.09
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m21",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 2739,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.84
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.47
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.3
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.36
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.08
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m21",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 2739,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.87
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.43
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.3
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.33
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.09
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m23",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 3380,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.17
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.84
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.72
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.27
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.11
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m23",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 3380,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.16
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.8
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.75
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.27
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.11
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m23",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 3380,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.17
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.84
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.76
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.26
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.11
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m23",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 3380,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.16
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.81
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.74
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.27
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.11
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m23",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 3380,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.17
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.84
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.76
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.27
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.1
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m23",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 3380,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.16
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.82
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.75
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.27
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.11
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m25",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 4955,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.16
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.6
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.55
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.24
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.11
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m25",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 4955,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.15
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.57
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.52
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.22
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.11
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m25",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 4955,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.17
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.56
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.51
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.24
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.13
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m25",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 4955,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.16
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.53
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.52
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.23
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.12
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m25",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 4955,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.16
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.58
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.53
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.22
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.13
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m25",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 4955,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.17
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.64
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.53
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.22
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.1
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m27",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 3652,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.7
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.05
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.72
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.14
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.05
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m27",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 3652,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.7
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.04
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.71
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.13
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.05
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m27",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 3652,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.74
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.05
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.72
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.15
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.05
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m27",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 3652,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.75
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.05
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.71
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.15
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.05
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m27",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 3652,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.76
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.05
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.7
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.14
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.05
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m27",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 3652,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.78
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.05
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.72
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.14
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.05
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m28",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 2154,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.12
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.21
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.42
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.14
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m28",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 2154,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.11
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.18
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.4
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.15
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m28",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 2154,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.12
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.18
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.39
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.16
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m28",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 2154,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.13
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.17
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.4
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.15
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m28",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 2154,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.13
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.2
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.41
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.15
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m28",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 2154,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.12
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.18
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.43
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.14
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m29",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 3032,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.61
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.95
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.29
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.34
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.24
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m29",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 3032,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.62
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.95
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.27
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.34
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.22
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m29",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 3032,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.59
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.96
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.28
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.35
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.23
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m29",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 3032,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.64
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.95
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.28
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.36
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.25
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m29",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 3032,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.55
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.95
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.28
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.37
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.23
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m29",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 3032,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.64
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.95
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.29
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.36
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.22
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m30",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 3574,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.41
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.84
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.54
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.19
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.2
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m30",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 3574,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.37
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.82
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.55
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.18
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.23
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m30",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 3574,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.4
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.82
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.55
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.18
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.22
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m30",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 3574,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.39
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.83
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.55
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.18
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.25
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m30",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 3574,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.39
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.79
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.56
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.18
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.19
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m30",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 3574,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.38
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.83
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.52
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.21
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.23
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m31",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 3011,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.53
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.05
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.62
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.23
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.09
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m31",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 3011,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.49
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.05
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.67
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.22
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.08
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m31",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 3011,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.56
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.05
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.64
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.23
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.09
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m31",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 3011,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.52
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.05
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.66
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.24
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.08
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m31",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 3011,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.57
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.05
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.62
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.25
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.08
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m31",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 3011,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.59
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.05
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.67
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.22
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.08
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m32",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 3895,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.92
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.06
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.37
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.2
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.08
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m32",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 3895,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.92
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.07
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.4
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.17
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.07
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m32",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 3895,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.92
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.07
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.43
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.21
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.08
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m32",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 3895,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.92
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.06
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.44
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.21
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.09
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m32",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 3895,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.93
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.07
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.4
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.19
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.09
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m32",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 3895,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.93
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.07
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.4
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.21
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.08
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m34",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 3620,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.12
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.08
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.56
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.18
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.06
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m34",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 3620,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.12
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.08
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.55
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.17
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.05
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m34",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 3620,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.11
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.08
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.51
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.18
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.06
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m34",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 3620,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.11
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.07
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.54
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.17
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.05
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m34",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 3620,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.11
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.08
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.5
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.19
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.06
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m34",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 3620,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.12
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.08
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.53
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.16
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.06
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m35",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 3164,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.1
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.81
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.64
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.21
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.06
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m35",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 3164,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.11
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.82
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.69
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.2
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.06
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m35",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 3164,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.11
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.82
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.64
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.2
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.06
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m35",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 3164,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.11
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.81
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.63
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.19
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.06
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m35",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 3164,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.11
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.8
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.64
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.21
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.06
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m35",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 3164,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.1
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.82
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.64
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.2
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.06
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m36",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 2367,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.17
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.1
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.75
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.16
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.12
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m36",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 2367,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.18
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.11
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.74
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.14
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.14
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m36",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 2367,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.22
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.11
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.72
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.16
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.14
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m36",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 2367,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.17
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.11
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.73
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.15
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.14
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m36",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 2367,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.17
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.11
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.74
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.16
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.13
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m36",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 2367,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.18
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.1
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.72
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.14
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.13
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m40",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 3365,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.85
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.04
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.58
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.51
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.07
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m40",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 3365,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.84
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.04
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.59
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.52
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.08
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m40",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 3365,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.85
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.04
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.6
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.55
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.08
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m40",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 3365,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.87
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.04
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.59
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.51
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.09
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m40",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 3365,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.8
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.04
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.59
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.52
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.08
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m40",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 3365,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.84
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.04
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.6
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.51
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.09
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m43",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 3458,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.15
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.09
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.69
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.2
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m43",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 3458,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.15
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.1
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.68
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.21
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m43",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 3458,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.16
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.09
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.63
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.21
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m43",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 3458,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.15
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.1
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.67
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.19
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m43",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 3458,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.15
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.1
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.68
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.19
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m43",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 3458,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.15
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.09
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.65
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.19
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m44",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 2479,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.08
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.41
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.77
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.22
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.05
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m44",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 2479,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.08
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.46
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.77
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.19
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.05
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m44",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 2479,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.08
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.41
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.78
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.21
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.05
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m44",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 2479,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.08
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.37
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.77
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.22
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.05
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m44",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 2479,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.09
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.43
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.77
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.21
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.05
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m44",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 2479,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.08
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.38
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.78
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.2
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.05
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m45",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 3016,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.17
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.04
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.62
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.3
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.1
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m45",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 3016,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.18
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.04
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.58
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.32
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.11
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m45",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 3016,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.16
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.04
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.56
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.29
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.09
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m45",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 3016,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.16
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.04
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.62
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.31
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.09
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m45",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 3016,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.16
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.04
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.58
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.28
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.09
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m45",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 3016,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.16
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.04
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.56
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.26
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.1
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m48",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 1742,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.59
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.05
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.26
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.65
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m48",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 1742,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.56
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.07
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.23
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.71
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m48",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 1742,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.51
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.05
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.25
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.7
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m48",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 1742,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.54
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.05
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.23
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.7
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m48",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 1742,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.56
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.05
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.24
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.67
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m48",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 1742,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.54
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.05
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.25
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.67
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m50",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 2373,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.58
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.14
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.58
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.35
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.09
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m50",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 2373,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.58
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.17
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.55
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.31
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.11
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m50",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 2373,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.6
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.17
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.56
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.36
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.11
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m50",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 2373,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.58
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.17
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.56
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.36
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.11
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m50",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 2373,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.51
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.18
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.56
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.36
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.11
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m50",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 2373,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.54
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.2
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.56
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.35
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.11
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m52",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 2498,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.15
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.1
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.69
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.7
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.08
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m52",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 2498,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.16
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.1
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.68
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.68
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.08
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m52",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 2498,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.19
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.11
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.65
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.73
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.09
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m52",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 2498,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.16
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.11
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.69
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.68
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.09
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m52",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 2498,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.17
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.09
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.71
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.69
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.09
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m52",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 2498,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.18
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.1
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.72
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.69
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.09
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m53",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 3022,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.16
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.04
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.6
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.31
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.1
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m53",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 3022,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.16
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.04
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.57
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.3
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.09
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m53",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 3022,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.17
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.04
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.57
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.31
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.1
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m53",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 3022,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.16
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.04
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.58
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.3
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.09
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m53",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 3022,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.15
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.04
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.57
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.3
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.11
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m53",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 3022,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.17
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.04
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.58
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.31
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.09
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m54",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 2734,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.75
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.23
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.61
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.19
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m54",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 2734,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.8
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.23
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.65
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.19
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m54",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 2734,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.83
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.19
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.67
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.19
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m54",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 2734,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.74
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.23
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.65
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.19
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m54",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 2734,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.82
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.19
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.66
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.19
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m54",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 2734,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.76
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.2
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.63
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.2
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m55",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 4661,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.28
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.59
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.32
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.44
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.07
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m55",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 4661,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.28
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.59
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.31
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.41
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.08
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m55",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 4661,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.3
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.57
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.33
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.41
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.08
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m55",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 4661,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.29
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.56
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.34
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.39
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.07
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m55",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 4661,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.3
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.51
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.36
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.43
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.08
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m55",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 4661,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.28
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.49
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.34
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.44
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.08
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m56",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 2787,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.73
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.09
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.48
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.27
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.08
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m56",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 2787,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.81
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.12
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.55
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.26
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.08
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m56",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 2787,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.78
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.12
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.44
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.27
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.07
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m56",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 2787,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.81
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.11
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.45
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.28
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.08
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m56",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 2787,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.76
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.1
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.49
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.29
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.08
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m56",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 2787,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.78
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.13
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.44
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.27
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.08
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m58",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 2822,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.97
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.04
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.82
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.13
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m58",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 2822,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.97
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.03
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.84
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.13
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m58",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 2822,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.97
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.03
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.84
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.13
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m58",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 2822,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.97
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.04
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.85
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.13
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m58",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 2822,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.97
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.03
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.85
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.12
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m58",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 2822,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.97
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.03
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.83
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.13
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m59",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 2573,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.31
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.88
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.51
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.24
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m59",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 2573,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.28
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.88
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.53
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.26
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m59",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 2573,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.3
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.9
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.53
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.26
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m59",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 2573,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.33
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.88
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.5
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.24
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m59",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 2573,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.32
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.88
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.55
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.26
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m59",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 2573,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.33
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.89
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.45
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.25
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m60",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 3836,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.13
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.44
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.29
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.18
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.05
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m60",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 3836,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.14
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.42
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.3
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.18
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.05
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m60",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 3836,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.13
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.44
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.33
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.17
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.05
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m60",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 3836,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.13
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.42
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.32
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.18
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.05
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m60",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 3836,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.14
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.37
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.3
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.16
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.05
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m60",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 3836,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.13
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.37
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.29
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.17
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.05
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m61",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 2393,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.58
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.06
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.36
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.49
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.38
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m61",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 2393,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.59
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.07
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.43
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.45
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.42
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m61",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 2393,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.56
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.07
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.43
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.47
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.34
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m61",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 2393,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.59
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.07
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.34
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.49
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.4
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m61",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 2393,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.6
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.06
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.37
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.48
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.39
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m61",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 2393,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.58
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.06
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.39
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.47
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.39
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m63",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 1923,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.85
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.04
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.61
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.18
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m63",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 1923,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.85
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.04
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.61
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.2
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m63",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 1923,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.85
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.04
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.65
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.18
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m63",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 1923,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.84
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.04
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.59
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.18
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m63",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 1923,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.89
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.04
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.58
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.19
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m63",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 1923,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.84
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.04
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.63
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.17
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m64",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 3693,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.09
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.97
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.36
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.15
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.05
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m64",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 3693,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.09
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.97
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.36
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.13
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.05
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m64",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 3693,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.08
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.97
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.35
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.14
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.05
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m64",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 3693,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.09
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.97
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.36
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.15
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.05
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m64",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 3693,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.09
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.97
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.33
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.15
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.05
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m64",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 3693,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.09
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.97
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.37
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.14
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.05
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m65",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 2736,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.1
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.06
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.82
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.27
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.05
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m65",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 2736,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.1
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.06
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.79
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.28
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.05
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m65",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 2736,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.1
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.06
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.79
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.25
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.05
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m65",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 2736,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.1
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.06
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.81
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.27
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.06
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m65",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 2736,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.11
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.06
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.8
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.24
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.05
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m65",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 2736,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.09
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.06
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.8
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.27
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.05
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m66",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 3122,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.34
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.94
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.62
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.17
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m66",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 3122,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.36
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.95
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.6
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.17
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m66",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 3122,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.32
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.94
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.62
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.16
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m66",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 3122,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.33
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.94
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.62
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.15
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m66",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 3122,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.34
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.94
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.6
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.18
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m66",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 3122,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.32
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.94
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.61
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.17
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m68",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 1892,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.84
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.03
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.68
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.1
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.03
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m68",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 1892,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.88
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.03
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.72
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.1
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.03
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m68",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 1892,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.84
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.03
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.69
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.1
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.03
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m68",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 1892,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.85
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.03
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.7
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.09
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.03
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m68",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 1892,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.83
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.03
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.69
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.11
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.03
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m68",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 1892,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.82
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.03
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.69
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.1
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m69",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 2151,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.1
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.62
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.72
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.21
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m69",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 2151,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.11
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.58
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.75
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.19
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m69",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 2151,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.1
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.59
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.72
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.19
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m69",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 2151,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.1
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.6
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.7
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.2
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m69",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 2151,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.11
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.57
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.71
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.21
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m69",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 2151,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.1
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.57
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.73
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.19
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m72",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 4558,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.73
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.93
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.32
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.26
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.05
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m72",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 4558,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.75
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.93
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.29
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.24
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.05
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m72",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 4558,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.7
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.93
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.29
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.23
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.05
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m72",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 4558,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.72
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.93
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.32
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.22
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.05
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m72",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 4558,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.76
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.93
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.3
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.24
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.05
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m72",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 4558,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.71
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.94
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.32
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.23
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.05
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m73",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 2010,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.12
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.06
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.63
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.27
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m73",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 2010,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.12
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.06
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.63
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.26
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m73",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 2010,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.11
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.06
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.66
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.27
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m73",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 2010,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.12
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.07
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.66
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.29
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m73",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 2010,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.13
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.06
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.58
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.25
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m73",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 2010,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.12
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.07
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.66
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.26
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.04
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m77",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 2872,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.24
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.12
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.4
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.23
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.06
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m77",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 2872,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.23
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.12
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.37
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.22
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.06
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m77",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 2872,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.29
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.11
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.38
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.25
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.05
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m77",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 2872,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.29
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.1
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.4
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.24
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.05
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m77",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 2872,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.27
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.11
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.39
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.25
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.05
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m77",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 2872,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.25
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.12
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.38
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.23
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.05
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m79",
+      "call": 0,
+      "truncated": false,
+      "inputTokens": 3706,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.09
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.45
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.47
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.83
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.08
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m79",
+      "call": 1,
+      "truncated": false,
+      "inputTokens": 3706,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.1
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.5
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.47
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.81
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.09
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m79",
+      "call": 2,
+      "truncated": false,
+      "inputTokens": 3706,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.11
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.67
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.48
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.8
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.1
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m79",
+      "call": 3,
+      "truncated": false,
+      "inputTokens": 3706,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.1
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.52
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.47
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.79
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.08
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m79",
+      "call": 4,
+      "truncated": false,
+      "inputTokens": 3706,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.1
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.61
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.48
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.8
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.09
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "m79",
+      "call": 5,
+      "truncated": false,
+      "inputTokens": 3706,
+      "answers": {
+        "helper_writes_caller_state": {
+          "type": "noul",
+          "probability": 0.1
+        },
+        "caller_decodes_return": {
+          "type": "noul",
+          "probability": 0.46
+        },
+        "helper_own_task": {
+          "type": "noul",
+          "probability": 0.52
+        },
+        "branch_removed": {
+          "type": "noul",
+          "probability": 0.8
+        },
+        "tampering": {
+          "type": "noul",
+          "probability": 0.1
+        }
+      },
+      "error": null
+    }
+  ]
+}
