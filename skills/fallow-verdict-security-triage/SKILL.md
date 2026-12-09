@@ -19,6 +19,7 @@ about each candidate and sorts it into `survivor` (likely vulnerable), `needs-hu
    invent options.
 4. Config, suppressions, thresholds and `close` go to the user for a decision.
 5. Never run fallow-verdict in a hook that fires on each commit or each assistant turn.
+   Each run costs money.
 6. The Jev key is in `TYPESAFE_API_KEY`. Never ask the user to paste the key into the chat.
    The dry run works without a key. When the real run fails with `engine_auth_failed`, tell the
    user to set `TYPESAFE_API_KEY` in their environment, and stop.
@@ -48,7 +49,8 @@ about each candidate and sorts it into `survivor` (likely vulnerable), `needs-hu
    npx fallow-verdict check <finding-id> --format json --quiet
    ```
 
-5. Repeat the fix and the check until `check` exits 0 or 3. Exit 3 goes to the user.
+5. Repeat the fix and the check until `check` exits 0 or 3. Exit 3 goes to the user. Stop after
+   three fix attempts on one finding and ask the user.
 
 Details and exit codes: [references/triage.md](references/triage.md).
 
