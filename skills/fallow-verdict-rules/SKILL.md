@@ -21,6 +21,7 @@ to Fallow when Fallow can express it.
 4. Config, suppressions, review rules, thresholds and `close` go to the user for a decision.
    Propose the exact change. Do not write the config file until the user says yes.
 5. Never run fallow-verdict in a hook that fires on each commit or each assistant turn.
+   Each run costs money.
 6. The Jev key is in `TYPESAFE_API_KEY`. Never ask the user to paste the key into the chat.
    The dry run works without a key. When the real run fails with `engine_auth_failed`, tell the
    user to set `TYPESAFE_API_KEY` in their environment, and stop.

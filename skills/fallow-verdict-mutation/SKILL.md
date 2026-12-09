@@ -22,6 +22,7 @@ test gaps. `fallow mutation --recheck` is the proof, not the verdict.
 5. Never set `mutation.replay` yourself. A replay runs project code, so the user decides.
 6. Config, suppressions, thresholds and `close` go to the user for a decision.
 7. Never run fallow-verdict in a hook that fires on each commit or each assistant turn.
+   Each run costs money.
 8. The Jev key is in `TYPESAFE_API_KEY`. Never ask the user to paste the key into the chat.
    The dry run works without a key. When the real run fails with `engine_auth_failed`, tell the
    user to set `TYPESAFE_API_KEY` in their environment, and stop.
@@ -41,7 +42,7 @@ scope. Change only test files. Report mutants outside the scope to the user.
 1. Run the mutants on the scope. This runs the tests of the project:
 
    ```bash
-   npx fallow mutation src/utils.ts --format json --quiet
+   npx fallow mutation <paths of the task scope> --format json --quiet
    ```
 
 2. Estimate the cost, then wait for a yes:
