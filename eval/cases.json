@@ -12,9 +12,9 @@
     "path": "src/profile.ts",
     "category": "open-redirect",
     "callee": "response.redirect",
-    "sourceSha256": "8accec03a731a78b60936688b352c274348f020c99119839b5473742a5913a5a",
+    "sourceSha256": "89621b555a7411c23b986e9bff87e76fb51ed867a4e7b54929eec72082bbecf6",
     "expected": "safe",
-    "rationale": "The redirect always starts with /profiles/ on the current origin. Encoding the account identifier prevents it from becoming a scheme or authority.",
+    "rationale": "The redirect parses a fixed-origin URL with a percent-encoded account segment and uses only its pathname. The destination stays on the current origin.",
     "threatAssumptions": "Exported inputs are attacker-controlled. Request URLs are untrusted. Response.redirect uses Express redirect semantics. Database.query executes SQL as supplied."
   },
   "src/proxy.ts": {
