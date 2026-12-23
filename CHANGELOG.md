@@ -8,6 +8,10 @@
 - Add the `mutation` config section. Its dismissal thresholds can only become stricter than the defaults.
 - Add the `fallow-verdict-mutation` skill and a labeled evaluation set of mutation survivors from public projects.
 
+### Fixed
+
+- Accept `fallow health` output with `schema_version` 14. Fallow 3.56.0 and later write this version. Before, `--kind review` stopped with "schema_version 14 is not supported".
+
 ## 0.2.1 (2026-11-15)
 
 ### Fixed
