@@ -309,6 +309,36 @@ describe("review unit selection", () => {
   });
 });
 
+/** Scans with a stand-in Fallow that writes one finding under the given schema version. */
+const scanVersion = async (schemaVersion: number) => {
+  const root = await makeProject(PROJECT);
+  const fake = path.join(root, "fake-fallow.mjs");
+  const output = {
+    schema_version: schemaVersion,
+    version: "0.0.0",
+    findings: [healthEntry("read", "cyclomatic")],
+    runtime_coverage: { schema_version: "1" },
+  };
+  await writeFile(
+    fake,
+    `#!/usr/bin/env node\nprocess.stdout.write(${JSON.stringify(JSON.stringify(output))});\n`,
+  );
+  await chmod(fake, 0o755);
+  return runHealthScan({ root, binary: fake, everyFunction: false });
+};
+
+describe("fallow health schema versions", () => {
+  it.each([11, 12, 13, 14])("reads the findings of version %i", async (schemaVersion) => {
+    const result = await scanVersion(schemaVersion);
+    expect(result).toMatchObject({ ok: true, data: { functions: [{ name: "read" }] } });
+  });
+
+  it.each([10, 15])("refuses version %i, which has no check", async (schemaVersion) => {
+    const result = await scanVersion(schemaVersion);
+    expect(result).toMatchObject({ ok: false, error: { code: "fallow_schema_unsupported" } });
+  });
+});
+
 describe("review unit identity", () => {
   it("gives an edited function a new id and keeps the id when only the lines move", async () => {
     const root = await makeProject(PROJECT);
