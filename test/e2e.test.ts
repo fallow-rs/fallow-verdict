@@ -4,6 +4,7 @@ import { cp, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises"
 import { createServer, type ServerResponse } from "node:http";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { text } from "node:stream/consumers";
 import { fileURLToPath } from "node:url";
 
 import { expect, it } from "vitest";
@@ -130,10 +131,17 @@ it("runs the built CLI with real fallow, resumes, rejects stale verdicts and exp
       code: 0,
       data: { summary: { candidates, dismissed: candidates, pending: 0 } },
     });
-    // The limit skips findings that have a current verdict, so the run is complete.
+    // `--limit` states how many findings this run assesses, and the others have a current verdict.
     const limited = await runCli(root, ["run", "--rejudge", "--limit", "1"]);
     expect(limited).toMatchObject({ code: 0, data: { summary: { pending: 0 }, actions: [] } });
     expect(limited.stderr).not.toContain("Assessment incomplete");
+    // A cost limit stops the same run before its end.
+    const stopped = await runCli(root, ["run", "--rejudge", "--max-cost-usd", "0.0000001"]);
+    expect(stopped).toMatchObject({
+      code: 2,
+      data: { summary: { pending: 0 }, actions: [{ type: "judge" }] },
+    });
+    expect(stopped.stderr).toContain("Assessment limit reached");
     await rm(path.join(root, ".fallow-verdict/findings"), { recursive: true });
     expect(await runCli(root, ["report"])).toMatchObject({
       code: 2,
@@ -236,6 +244,24 @@ it("exits 130 when Ctrl-C stops the last confirmation call", async () => {
         stdio: "ignore",
       });
       expect(await once(command, "exit")).toEqual([130, null]);
+    },
+  );
+}, 30_000);
+
+it("gives the exit code 130 in the JSON error when Ctrl-C stops check", async () => {
+  let command: ChildProcess | undefined;
+  await withJev(
+    () => command?.kill("SIGINT"),
+    async (root) => {
+      const args = [cli, "check", ONE_FINDING, "--cwd", root, "--format", "json"];
+      const check = spawn(process.execPath, args, {
+        env: { ...process.env, TYPESAFE_API_KEY: "contract-test-key" },
+        stdio: ["ignore", "pipe", "ignore"],
+      });
+      command = check;
+      const [output, exit] = await Promise.all([text(check.stdout), once(check, "close")]);
+      expect(exit).toEqual([130, null]);
+      expect(JSON.parse(output)).toMatchObject({ code: "interrupted", exit_code: 130 });
     },
   );
 }, 30_000);

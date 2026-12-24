@@ -565,7 +565,10 @@ export const judgeWith = async <Output, Candidate, Built extends BuiltEvidence>(
     if (reported === null || (REFUSED_CODES.has(error.code) && !REFUSED_CODES.has(reported.code)))
       summary.fatal = error;
   };
-  /** Ends the run when an error of either call leaves no use for another call. */
+  /**
+   * Ends the run when an error of either call leaves no use for another call. A worker calls this
+   * before it writes the record, because another worker can start a job during that write.
+   */
   const endAfter = (error: VerdictError): void => {
     if (error.code === "interrupted")
       endAs(options.signal?.aborted ? "interrupted" : "budget-exhausted");
@@ -592,21 +595,19 @@ export const judgeWith = async <Output, Candidate, Built extends BuiltEvidence>(
       reservedUsd -= reserveUsd(job);
       if (result.ok) {
         const { record, unconfirmed } = result.data;
-        summary.judged += 1;
         if (unconfirmed === null) summary.pending -= 1;
+        else endAfter(unconfirmed);
+        summary.judged += 1;
         summary.inputTokens += record.usage?.inputTokens ?? 0;
         summary.costUsd += record.usage?.costUsd ?? 0;
         await store.writeRecord(record);
         // Counted at emit time, with no await in between, so positions stay in order.
         done += 1;
         options.onProgress?.({ type: "judged", record, done, total: jobs.length });
-        if (unconfirmed !== null) endAfter(unconfirmed);
         continue;
       }
-      if (result.error.code === "interrupted") {
-        endAfter(result.error);
-        return;
-      }
+      endAfter(result.error);
+      if (result.error.code === "interrupted") return;
       summary.errors += 1;
       reportError(result.error);
       // A failed re-judge must not cost a verdict that is still valid for this evidence.
@@ -625,7 +626,6 @@ export const judgeWith = async <Output, Candidate, Built extends BuiltEvidence>(
         done,
         total: jobs.length,
       });
-      endAfter(result.error);
     }
   };
 

@@ -8,6 +8,8 @@
 - Print the key error when Jev rejects the API key after another engine error. Before, `judge` and `run` printed the earlier error.
 - Exit with 130 when Ctrl-C stops the confirmation call of the last finding. Before, `judge` exited with 0 and `check` exited with 3.
 - Exit with 2 when a confirmation call fails or when the time limit stops the last one. `judge` counts the finding as pending, and the `run` output has a `judge` action. Before, `judge` exited with 0 although the next `judge` assessed the finding again.
+- Exit with 2 when a limit stops `run --rejudge`. Before, `run` printed "Assessment limit reached" and exited with 0 when the earlier verdicts were still current.
+- Give `exit_code` 130 in the JSON error when Ctrl-C stops `check` or `scan`. Before, the field had the value 2, but the process exited with 130.
 
 ## 0.3.0 (2026-12-23)
 

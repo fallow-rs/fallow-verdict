@@ -1,3 +1,5 @@
+import { once } from "node:events";
+
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import type { DecisionEngine, EvaluateResponse } from "../src/engine/types.ts";
@@ -106,6 +108,16 @@ const start = async (names: readonly string[], roomForCalls?: number) => {
     answer: async (name: string, reply: Reply): Promise<void> => (await take(name))(reply),
     /** Waits until `judge` handled the result of this many findings. */
     handled: (count: number) => vi.waitFor(() => expect(ended).toHaveLength(count)),
+    /** The next record that `judge` writes waits for the returned function. */
+    holdNextWrite: (): (() => void) => {
+      const write = store.writeRecord;
+      const release = new AbortController();
+      vi.spyOn(store, "writeRecord").mockImplementationOnce(async (record) => {
+        await once(release.signal, "abort");
+        await write(record);
+      });
+      return () => release.abort();
+    },
     /** Only the clock passes the limit. The signal fires later, as a late timer does. */
     passTimeLimit: () => clock.mockReturnValue(started + TIME_LIMIT_MS),
     stop: (stop: Stop): void => (stop === "Ctrl-C" ? user : limit).abort(),
@@ -140,6 +152,24 @@ describe("a stop after a rejected key", () => {
       });
     },
   );
+
+  it.each([
+    { call: "first", before: [] },
+    { call: "confirmation", before: ["dismissed"] },
+  ] as const)("starts no other call while it saves the rejected $call call", async ({ before }) => {
+    const run = await start(["a", "b", "c"]);
+    for (const reply of before) await run.answer("a", reply);
+    const end = await run.take("a");
+    const save = run.holdNextWrite();
+    end("engine_auth_failed");
+    await run.answer("b", "survivor");
+    await run.handled(1);
+    // The calls for `a`, and the one for `b`.
+    expect(run.engine.calls).toBe(before.length + 2);
+
+    save();
+    expect(await run.summary()).toMatchObject({ outcome: "error", pending: 2 });
+  });
 });
 
 describe("Ctrl-C after a cost limit", () => {
