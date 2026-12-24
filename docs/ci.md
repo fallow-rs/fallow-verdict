@@ -34,9 +34,10 @@ Persist `.fallow-verdict/findings/` between runs (a cache keyed on the branch wo
 candidates are not judged again. Secrets are not available to pull requests from forks; the
 `judge` step then fails with `engine_auth_failed`, exit code 2.
 
-Incomplete judgment (including a budget stop) exits 2 even with `--fail-on off`. Exit 1 means
-judgment completed and retained findings crossed the chosen threshold. `eval` also exits 2 when
-labels lack current judgments. Reports and evaluation are scoped to the latest candidate set.
+Incomplete judgment exits 2 even with `--fail-on off`. A budget stop, a time limit and a failed
+confirmation call all leave the judgment incomplete. Exit 1 means judgment completed and retained
+findings crossed the chosen threshold. `eval` also exits 2 when labels lack current judgments.
+Reports and evaluation are scoped to the latest candidate set.
 
 The repository workflow runs the built CLI against a real Fallow binary and a local HTTP engine;
 no API secret is required for CI. Live model evaluation is an explicit maintainer operation with

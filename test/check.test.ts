@@ -784,6 +784,35 @@ describe("check dismissal confirmation", () => {
       results: [{ rule: "dismissal-unconfirmed" }],
     });
   });
+
+  it.each([
+    { when: "during the first call", interruptedCall: 1, answered: 1 },
+    { when: "during the confirmation call", interruptedCall: 2, answered: 1 },
+  ])("ends as interrupted when Ctrl-C comes $when", async ({ interruptedCall, answered }) => {
+    const state = await scanned();
+    const user = new AbortController();
+    const safe = mockEngine(() => SAFE_MITIGATED);
+    let calls = 0;
+    const engine: DecisionEngine = {
+      id: "stopped",
+      evaluate: (request) => {
+        calls += 1;
+        if (calls === interruptedCall) user.abort();
+        // The answer to the first call can still arrive after Ctrl-C.
+        return calls <= answered
+          ? safe.evaluate(request)
+          : Promise.resolve(err(verdictError("interrupted", "Interrupted.")));
+      },
+    };
+    const result = await checkWith(
+      withFreshScan([makeFinding({ finding_id: OLD_ID })]),
+      state.loaded,
+      state.store,
+      { ...options(state, OLD_ID, () => ok(engine)), signal: user.signal },
+    );
+    expect(result).toMatchObject({ ok: false, error: { code: "interrupted" } });
+    expect(calls).toBe(interruptedCall);
+  });
 });
 
 describe("close", () => {

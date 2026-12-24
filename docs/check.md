@@ -29,7 +29,7 @@ Steps:
    cost cap, so a dismissal always gets its second call. A disagreed or failed second call
    gives `needs-human-review` with the rule `dismissal-unconfirmed`, so exit code `3`.
    A rejected key or an open circuit, on either call, gives exit code `2` and stops all
-   further assessments, as in `judge`.
+   further assessments, as in `judge`. Ctrl-C during either call gives exit code `130`.
 
 `check` writes no state. It does not change records, candidates, reports or runs, and it takes
 no lock. Run `scan` or `run` to save the new state.

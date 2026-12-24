@@ -178,6 +178,15 @@ const runReport = async <Output, Candidate, Built extends BuiltEvidence>(
   const { options, loaded, store } = context;
   const refreshed = await refreshVerdictsWith(adapter, loaded, store);
   if (!refreshed.ok) return refreshed;
+  const { unconfirmed } = refreshed.data;
+  // The report shows a verdict without its confirmation call as a review. `run` makes that call,
+  // so a missing one means that the run is incomplete.
+  const incomplete = options.command === "run" && unconfirmed > 0;
+  if (incomplete)
+    progress(
+      options,
+      `Assessment incomplete: ${unconfirmed} pending confirmation. Run judge again to continue.`,
+    );
   const reopened = await reopenChangedClosures(adapter, loaded, store);
   if (!reopened.ok) return reopened;
   const { records, corrupt } = await store.readRecords();
@@ -206,11 +215,10 @@ const runReport = async <Output, Candidate, Built extends BuiltEvidence>(
     notes.length === 0 ? text : `${[text.trimEnd(), "", ...notes].join("\n")}\n`;
   await writeFile(store.reportPath, withNotes(renderMarkdown(report, adapter.report)));
   return ok({
-    exitCode: exitCodeFor(
-      report,
-      options.failOn ?? adapter.failOn?.(loaded) ?? loaded.config.failOn,
-    ),
-    json: { ...report, actions: reportActions(report, options.actions) },
+    exitCode: incomplete
+      ? EXIT.error
+      : exitCodeFor(report, options.failOn ?? adapter.failOn?.(loaded) ?? loaded.config.failOn),
+    json: { ...report, actions: reportActions(report, options.actions, incomplete) },
     human: withNotes(renderHuman(report, adapter.report, options.showDismissed)),
   });
 };
@@ -390,16 +398,22 @@ export const dispatchKind = async <Output, Candidate, Built extends BuiltEvidenc
             verdictError("engine_circuit_open", "Assessment stopped after repeated Jev failures."),
         );
       }
+      // `run` decides this from its report, because a forced re-judge also counts current verdicts.
+      const incomplete = options.command === "judge" && !options.dryRun && judged.data.pending > 0;
       if (judged.data.outcome === "budget-exhausted") {
         progress(
           options,
           "Assessment limit reached. Remaining candidates are pending; run judge again to continue.",
         );
+      } else if (incomplete) {
+        progress(
+          options,
+          `Assessment incomplete: ${judged.data.pending} pending. Run judge again to continue.`,
+        );
       }
       if (options.command === "judge" || options.dryRun) {
-        const incomplete = judged.data.pending > 0;
         return ok({
-          exitCode: !options.dryRun && incomplete ? EXIT.error : EXIT.ok,
+          exitCode: incomplete ? EXIT.error : EXIT.ok,
           json: {
             ...judged.data,
             actions: judgeActions(judged.data, {

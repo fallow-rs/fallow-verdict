@@ -479,9 +479,11 @@ export const checkWith = async <Output, Candidate, Built extends BuiltEvidence>(
       results.push(failed(matched, judged.error));
       continue;
     }
-    // A rejected key or an open circuit on the confirmation call also stops the check.
-    if (judged.data.fatal !== null) {
-      fatal = judged.data.fatal;
+    // Ctrl-C, a rejected key or an open circuit on the confirmation call also stops the check.
+    const { unconfirmed } = judged.data;
+    if (unconfirmed?.code === "interrupted") return err(unconfirmed);
+    if (unconfirmed !== null && FATAL_CODES.has(unconfirmed.code)) {
+      fatal = unconfirmed;
       results.push(failed(matched, fatal));
       continue;
     }

@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- Report a rejected API key when Ctrl-C or the time limit stops the run after it. `judge` and `run` now exit with 2 and print the key error. Before, they exited with 130 or printed "Assessment limit reached".
+- Print the key error when Jev rejects the API key after another engine error. Before, `judge` and `run` printed the earlier error.
+- Exit with 130 when Ctrl-C stops the confirmation call of the last finding. Before, `judge` exited with 0 and `check` exited with 3.
+- Exit with 2 when a confirmation call fails or when the time limit stops the last one. `judge` counts the finding as pending, and the `run` output has a `judge` action. Before, `judge` exited with 0 although the next `judge` assessed the finding again.
+
 ## 0.3.0 (2026-12-23)
 
 ### Added

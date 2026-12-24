@@ -130,11 +130,16 @@ const findingActions = (record: FindingRecord, context: ActionContext): NextActi
 /**
  * Next steps for a report: `judge` when findings have no current assessment, then for each open
  * finding a `check` and a `close`, as `check` gives them. Only a person can close a finding.
- * Dismissed and closed findings have no action.
+ * Dismissed and closed findings have no action. `incomplete`: `run` left a verdict without its
+ * confirmation call, which the summary counts as a review.
  */
-export const reportActions = (report: Report, context: ActionContext): NextAction[] => {
+export const reportActions = (
+  report: Report,
+  context: ActionContext,
+  incomplete = false,
+): NextAction[] => {
   const judge: NextAction[] =
-    report.summary.pending + report.summary.errors > 0
+    incomplete || report.summary.pending + report.summary.errors > 0
       ? [
           {
             type: "judge",

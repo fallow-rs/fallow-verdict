@@ -46,13 +46,20 @@ export type JudgeSummary = {
   judged: number;
   upToDate: number;
   errors: number;
+  /**
+   * Planned findings that still need an assessment. A verdict without its confirmation call
+   * counts, because the next `judge` asks again.
+   */
   pending: number;
   inputTokens: number;
   costUsd: number;
   estimatedUsd: number;
   /** Upper bound for dismissal confirmation calls, on top of `estimatedUsd`. Zero when disabled. */
   maxConfirmationUsd: number;
-  /** First engine error to report when a batch cannot complete successfully. */
+  /**
+   * The engine error to report when a batch cannot complete successfully: the first error, or the
+   * error for which the engine refuses each call.
+   */
   fatal: VerdictError | null;
 };
 
@@ -64,15 +71,36 @@ type Adapter<Output, Candidate, Built extends BuiltEvidence> = AnalysisAdapter<
   Built
 >;
 
-/** Engine errors that stop the whole run, on the first call or on the confirmation call. */
-export const FATAL_CODES: ReadonlySet<VerdictError["code"]> = new Set([
-  "engine_circuit_open",
+/** The account cannot make calls, so the engine refuses each one. */
+const REFUSED_CODES: ReadonlySet<VerdictError["code"]> = new Set([
   "engine_auth_failed",
   "engine_out_of_credits",
 ]);
 
-/** A judged record, and a fatal engine error from its confirmation call, if any. */
-type Judged = { record: FindingRecord; fatal: VerdictError | null };
+/** Engine errors that stop the whole run, on the first call or on the confirmation call. */
+export const FATAL_CODES: ReadonlySet<VerdictError["code"]> = new Set([
+  "engine_circuit_open",
+  ...REFUSED_CODES,
+]);
+
+/**
+ * A judged record. `unconfirmed` is the error that left its verdict without the confirmation call
+ * that it needs: `interrupted` after Ctrl-C or the time limit, else an engine error. The record
+ * then has a review verdict, and the next `judge` asks again.
+ */
+type Judged = { record: FindingRecord; unconfirmed: VerdictError | null };
+
+/**
+ * How serious each end of a run is. Workers end one by one, so the most serious end wins: Ctrl-C
+ * or the time limit must not hide a rejected key.
+ */
+const OUTCOME_RANK: Readonly<Record<RunRecord["outcome"], number>> = {
+  running: 0,
+  done: 0,
+  "budget-exhausted": 1,
+  interrupted: 2,
+  error: 3,
+};
 
 /** Id recorded in history when a verdict changed because the policy did, not the evidence. */
 const POLICY_RUN_ID = "policy";
@@ -229,6 +257,12 @@ const decidedRecord = <Output, Candidate, Built extends BuiltEvidence>(
   };
 };
 
+/** Why there is no second answer set, for the reason of the review verdict. */
+const missingReason = (error: VerdictError): string =>
+  error.code === "interrupted"
+    ? "the time limit or an interruption stopped the second assessment"
+    : `the second assessment failed (${error.code})`;
+
 /** Judges one candidate and returns the new record. It writes no state. `check` uses it too. */
 export const judgeOne = async <Output, Candidate, Built extends BuiltEvidence>(
   adapter: Adapter<Output, Candidate, Built>,
@@ -241,7 +275,7 @@ export const judgeOne = async <Output, Candidate, Built extends BuiltEvidence>(
   mayConfirm: () => boolean,
 ): Promise<Result<Judged, VerdictError>> => {
   if (!needsEngine(adapter, job.built, loaded))
-    return ok({ record: decidedRecord(adapter, job, loaded, runId), fatal: null });
+    return ok({ record: decidedRecord(adapter, job, loaded, runId), unconfirmed: null });
   if (job.built.stateTokens > loaded.config.packet.maxStateTokens) {
     return err(
       verdictError(
@@ -260,19 +294,13 @@ export const judgeOne = async <Output, Candidate, Built extends BuiltEvidence>(
 
   const first = adapter.policy(response.data.answers, job.built, loaded);
   let confirmation: EvaluateResponse | null = null;
-  let missing: string | undefined;
-  let fatal: VerdictError | null = null;
+  let unconfirmed: VerdictError | null = null;
   if (needsSecond(confirmedVerdicts(adapter, loaded), first)) {
-    if (mayConfirm()) {
-      const second = await engine.evaluate(request);
-      if (second.ok) confirmation = second.data;
-      else {
-        missing = `the second assessment failed (${second.error.code})`;
-        if (FATAL_CODES.has(second.error.code)) fatal = second.error;
-      }
-    } else {
-      missing = "the time limit or an interruption stopped the second assessment";
-    }
+    const second = mayConfirm()
+      ? await engine.evaluate(request)
+      : err(verdictError("interrupted", "Interrupted."));
+    if (second.ok) confirmation = second.data;
+    else unconfirmed = second.error;
   }
   const decision = decideWith(
     adapter,
@@ -280,7 +308,7 @@ export const judgeOne = async <Output, Candidate, Built extends BuiltEvidence>(
     confirmation?.answers,
     job.built,
     loaded,
-    missing,
+    unconfirmed === null ? undefined : missingReason(unconfirmed),
   );
   const inputTokens = response.data.inputTokens + (confirmation?.inputTokens ?? 0);
   const now = new Date().toISOString();
@@ -314,7 +342,7 @@ export const judgeOne = async <Output, Candidate, Built extends BuiltEvidence>(
       },
     ],
   };
-  return ok({ record, fatal });
+  return ok({ record, unconfirmed });
 };
 
 /**
@@ -402,24 +430,30 @@ const loadState = async <Output, Candidate, Built extends BuiltEvidence>(
   return ok({ output: output.data, records });
 };
 
+/** `unconfirmed`: current verdicts without their confirmation call, which `judge` asks again. */
+type Refreshed = { unconfirmed: number };
+
 /** Revalidate stored decisions before reporting or evaluating, without any engine calls. */
 export const refreshVerdictsWith = async <Output, Candidate, Built extends BuiltEvidence>(
   adapter: Adapter<Output, Candidate, Built>,
   loaded: LoadedConfig,
   store: Store,
-): Promise<Result<void, VerdictError>> => {
+): Promise<Result<Refreshed, VerdictError>> => {
   const state = await loadState(adapter, store);
   if (!state.ok) return state;
   const plan = await planJobs(adapter, loaded, state.data.output, state.data.records, false, false);
   await invalidateJobs(adapter, plan.jobs, loaded, store);
   await applyPolicy(adapter, plan.current, loaded, store);
-  return ok(undefined);
+  const unconfirmed = plan.current.filter(({ record, built }) =>
+    needsConfirmation(adapter, record, built, loaded),
+  ).length;
+  return ok({ unconfirmed });
 };
 
 export const refreshVerdicts = (
   loaded: LoadedConfig,
   store: Store,
-): Promise<Result<void, VerdictError>> => refreshVerdictsWith(securityAdapter, loaded, store);
+): Promise<Result<Refreshed, VerdictError>> => refreshVerdictsWith(securityAdapter, loaded, store);
 
 export const judgeWith = async <Output, Candidate, Built extends BuiltEvidence>(
   adapter: Adapter<Output, Candidate, Built>,
@@ -523,6 +557,24 @@ export const judgeWith = async <Output, Candidate, Built extends BuiltEvidence>(
     return null;
   };
 
+  const endAs = (outcome: RunRecord["outcome"]): void => {
+    if (OUTCOME_RANK[outcome] > OUTCOME_RANK[summary.outcome]) summary.outcome = outcome;
+  };
+  const reportError = (error: VerdictError): void => {
+    const reported = summary.fatal;
+    if (reported === null || (REFUSED_CODES.has(error.code) && !REFUSED_CODES.has(reported.code)))
+      summary.fatal = error;
+  };
+  /** Ends the run when an error of either call leaves no use for another call. */
+  const endAfter = (error: VerdictError): void => {
+    if (error.code === "interrupted")
+      endAs(options.signal?.aborted ? "interrupted" : "budget-exhausted");
+    if (FATAL_CODES.has(error.code)) {
+      endAs("error");
+      reportError(error);
+    }
+  };
+
   const worker = async (): Promise<void> => {
     while (next < jobs.length && summary.outcome === "done") {
       const job = jobs[next];
@@ -530,7 +582,7 @@ export const judgeWith = async <Output, Candidate, Built extends BuiltEvidence>(
       if (job === undefined) return;
       const stop = stopReason(job);
       if (stop !== null) {
-        summary.outcome = stop;
+        endAs(stop);
         return;
       }
       // Released in full after the job: the unused confirmation share returns to the budget.
@@ -539,28 +591,24 @@ export const judgeWith = async <Output, Candidate, Built extends BuiltEvidence>(
       const result = await judgeOne(adapter, job, engine, loaded, runId, signal, mayConfirm);
       reservedUsd -= reserveUsd(job);
       if (result.ok) {
-        const { record, fatal } = result.data;
+        const { record, unconfirmed } = result.data;
         summary.judged += 1;
-        summary.pending -= 1;
+        if (unconfirmed === null) summary.pending -= 1;
         summary.inputTokens += record.usage?.inputTokens ?? 0;
         summary.costUsd += record.usage?.costUsd ?? 0;
         await store.writeRecord(record);
         // Counted at emit time, with no await in between, so positions stay in order.
         done += 1;
         options.onProgress?.({ type: "judged", record, done, total: jobs.length });
-        if (fatal !== null) {
-          summary.outcome = "error";
-          summary.fatal ??= fatal;
-          return;
-        }
+        if (unconfirmed !== null) endAfter(unconfirmed);
         continue;
       }
       if (result.error.code === "interrupted") {
-        summary.outcome = options.signal?.aborted ? "interrupted" : "budget-exhausted";
+        endAfter(result.error);
         return;
       }
       summary.errors += 1;
-      summary.fatal ??= result.error;
+      reportError(result.error);
       // A failed re-judge must not cost a verdict that is still valid for this evidence.
       if (!isCurrent(adapter, job.record, job.built, loaded)) {
         await store.writeRecord({
@@ -577,11 +625,7 @@ export const judgeWith = async <Output, Candidate, Built extends BuiltEvidence>(
         done,
         total: jobs.length,
       });
-      if (FATAL_CODES.has(result.error.code)) {
-        summary.outcome = "error";
-        summary.fatal ??= result.error;
-        return;
-      }
+      endAfter(result.error);
     }
   };
 
