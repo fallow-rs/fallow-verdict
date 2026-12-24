@@ -93,18 +93,21 @@ interface PublicOptions {
 
 class RetryableRegistryError extends Error {}
 
-const request = async (url: string, fetcher: typeof fetch, accept = "*/*"): Promise<Response> => {
+const request = async (url: string, fetcher: typeof fetch, accept = "*/*"): Promise<Uint8Array> => {
   let response: Response;
+  let body: Uint8Array;
   try {
     response = await fetcher(url, {
       headers: { "Cache-Control": "no-cache", Accept: accept },
       redirect: "error",
       signal: AbortSignal.timeout(REQUEST_TIMEOUT_MILLISECONDS),
     });
+    // The connection can also stop or time out after the status, while the body arrives.
+    body = new Uint8Array(await response.arrayBuffer());
   } catch {
     throw new RetryableRegistryError("Registry request failed.");
   }
-  if (response.ok) return response;
+  if (response.ok) return body;
   if (
     response.status === 404 ||
     response.status === 408 ||
@@ -115,6 +118,9 @@ const request = async (url: string, fetcher: typeof fetch, accept = "*/*"): Prom
   }
   throw new Error(`Registry returned HTTP ${response.status}.`);
 };
+
+const requestJson = async (url: string, fetcher: typeof fetch, accept?: string): Promise<unknown> =>
+  JSON.parse(new TextDecoder().decode(await request(url, fetcher, accept))) as unknown;
 
 /** Verify public registry bytes against the exact prepared release, without credentials. */
 export const verifyPublicRelease = async (
@@ -130,14 +136,13 @@ export const verifyPublicRelease = async (
   const fetcher = options.fetch ?? fetch;
   while (true) {
     try {
-      const response = await request(`${REGISTRY}/${PACKAGE_NAME}/${release.version}`, fetcher);
       const published = z
         .object({
           name: z.literal(PACKAGE_NAME),
           version: z.literal(release.version),
           dist: z.object({ integrity: z.string(), tarball: z.string().url() }),
         })
-        .parse(await response.json());
+        .parse(await requestJson(`${REGISTRY}/${PACKAGE_NAME}/${release.version}`, fetcher));
       if (published.dist.integrity !== release.integrity)
         throw new Error("Public npm integrity differs from the prepared artifact.");
       const url = new URL(published.dist.tarball);
@@ -151,19 +156,17 @@ export const verifyPublicRelease = async (
       ) {
         throw new Error("Unexpected public tarball URL.");
       }
-      const tarball = await request(url.href, fetcher);
-      const actual = artifactHashes(new Uint8Array(await tarball.arrayBuffer()));
+      const actual = artifactHashes(await request(url.href, fetcher));
       if (actual.sha256 !== release.sha256 || actual.integrity !== release.integrity) {
         throw new Error("Public tarball bytes differ from the prepared artifact.");
       }
       // The registry can serve a new version some minutes before `npm install` can find it.
-      const listing = await request(`${REGISTRY}/${PACKAGE_NAME}`, fetcher, INSTALL_METADATA);
       const listed = z
         .object({
           versions: z.record(z.string(), z.unknown()),
           "dist-tags": z.object({ latest: z.string() }),
         })
-        .parse(await listing.json());
+        .parse(await requestJson(`${REGISTRY}/${PACKAGE_NAME}`, fetcher, INSTALL_METADATA));
       if (!Object.hasOwn(listed.versions, release.version))
         throw new RetryableRegistryError("npm install cannot find this release yet.");
       if (options.requireLatest && listed["dist-tags"].latest !== release.version)

@@ -54,6 +54,15 @@ const registryMetadata = {
     tarball: `https://registry.npmjs.org/fallow-verdict/-/${release.file}`,
   },
 };
+/** An answer with a good status whose connection stops before the body is complete. */
+const interruptedAnswer = (): Response =>
+  new Response(
+    new ReadableStream({
+      pull: (controller): void => {
+        controller.error(new TypeError("terminated"));
+      },
+    }),
+  );
 /** The document that `npm install` reads to find a version. */
 const installMetadata = (versions: string[], latest: string): Response =>
   Response.json({
@@ -180,10 +189,51 @@ describe("public release verification", (): void => {
       .mockResolvedValueOnce(Response.json(registryMetadata))
       .mockResolvedValueOnce(new Response(bytes))
       .mockResolvedValueOnce(installMetadata(["0.1.0", release.version], release.version));
-    const pending = verifyPublicRelease(release, { fetch: fetcher, waitSeconds: 30 });
+    const pending = verifyPublicRelease(release, {
+      fetch: fetcher,
+      requireLatest: true,
+      waitSeconds: 30,
+    });
     await vi.advanceTimersByTimeAsync(20_000);
     await expect(pending).resolves.toBeUndefined();
     expect(fetcher).toHaveBeenCalledTimes(6);
+  });
+
+  it("fails when the wait ends before npm install can find the version", async (): Promise<void> => {
+    vi.useFakeTimers();
+    const fetcher = vi.fn<typeof fetch>(async (url) => {
+      if (url === registryMetadata.dist.tarball) return new Response(bytes);
+      if (url === "https://registry.npmjs.org/fallow-verdict")
+        return installMetadata(["0.1.0"], "0.1.0");
+      return Response.json(registryMetadata);
+    });
+    await Promise.all([
+      expect(
+        verifyPublicRelease(release, { fetch: fetcher, requireLatest: true, waitSeconds: 30 }),
+      ).rejects.toThrow("npm install cannot find this release yet"),
+      vi.advanceTimersByTimeAsync(30_000),
+    ]);
+  });
+
+  it("tries again when the connection stops during an answer", async (): Promise<void> => {
+    vi.useFakeTimers();
+    const fetcher = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(interruptedAnswer())
+      .mockResolvedValueOnce(Response.json(registryMetadata))
+      .mockResolvedValueOnce(interruptedAnswer())
+      .mockResolvedValueOnce(Response.json(registryMetadata))
+      .mockResolvedValueOnce(new Response(bytes))
+      .mockResolvedValueOnce(interruptedAnswer())
+      .mockResolvedValueOnce(Response.json(registryMetadata))
+      .mockResolvedValueOnce(new Response(bytes))
+      .mockResolvedValueOnce(installMetadata([release.version], release.version));
+    await Promise.all([
+      expect(
+        verifyPublicRelease(release, { fetch: fetcher, waitSeconds: 60 }),
+      ).resolves.toBeUndefined(),
+      vi.advanceTimersByTimeAsync(60_000),
+    ]);
   });
 
   it("does not retry a mismatched public integrity", async (): Promise<void> => {
