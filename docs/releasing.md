@@ -108,7 +108,8 @@ See [npm's staged publishing documentation](https://docs.npmjs.com/staged-publis
 ## Verify, then tag
 
 The running workflow waits for approval, compares the public tarball with its original digest,
-and installs the exact version from npm in a clean project. It checks the CLI and public imports,
+and waits until `npm install` can find the version. Then it installs the exact version from npm in a
+clean project. It checks the CLI and public imports,
 then scans the evaluation corpus and runs a dry assessment without contacting Jev.
 
 After the entire run passes, confirm its commit and create the signed tag at that exact commit.

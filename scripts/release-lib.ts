@@ -10,6 +10,8 @@ const REGISTRY = "https://registry.npmjs.org";
 const MAX_WAIT_SECONDS = 3600;
 const POLL_MILLISECONDS = 20_000;
 const REQUEST_TIMEOUT_MILLISECONDS = 30_000;
+/** The `Accept` header of `npm install`. The registry caches its answer apart from other formats. */
+const INSTALL_METADATA = "application/vnd.npm.install-v1+json; q=1.0, application/json; q=0.8, */*";
 
 const releaseSchema = z
   .strictObject({
@@ -91,11 +93,11 @@ interface PublicOptions {
 
 class RetryableRegistryError extends Error {}
 
-const request = async (url: string, fetcher: typeof fetch): Promise<Response> => {
+const request = async (url: string, fetcher: typeof fetch, accept = "*/*"): Promise<Response> => {
   let response: Response;
   try {
     response = await fetcher(url, {
-      headers: { "Cache-Control": "no-cache" },
+      headers: { "Cache-Control": "no-cache", Accept: accept },
       redirect: "error",
       signal: AbortSignal.timeout(REQUEST_TIMEOUT_MILLISECONDS),
     });
@@ -154,12 +156,18 @@ export const verifyPublicRelease = async (
       if (actual.sha256 !== release.sha256 || actual.integrity !== release.integrity) {
         throw new Error("Public tarball bytes differ from the prepared artifact.");
       }
-      if (options.requireLatest) {
-        const latest = await request(`${REGISTRY}/${PACKAGE_NAME}/latest`, fetcher);
-        const manifest = z.object({ version: z.string() }).parse(await latest.json());
-        if (manifest.version !== release.version)
-          throw new Error("npm latest does not point to this release.");
-      }
+      // The registry can serve a new version some minutes before `npm install` can find it.
+      const listing = await request(`${REGISTRY}/${PACKAGE_NAME}`, fetcher, INSTALL_METADATA);
+      const listed = z
+        .object({
+          versions: z.record(z.string(), z.unknown()),
+          "dist-tags": z.object({ latest: z.string() }),
+        })
+        .parse(await listing.json());
+      if (!Object.hasOwn(listed.versions, release.version))
+        throw new RetryableRegistryError("npm install cannot find this release yet.");
+      if (options.requireLatest && listed["dist-tags"].latest !== release.version)
+        throw new Error("npm latest does not point to this release.");
       return;
     } catch (error) {
       if (!(error instanceof RetryableRegistryError) || Date.now() >= deadline) throw error;
