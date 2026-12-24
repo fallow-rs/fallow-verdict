@@ -81,10 +81,12 @@ against the preparation job before staging it with provenance.
 
 ## Check and approve the staged package
 
-Find the stage for this version and inspect its details. Download it into a separate directory:
+List the stages of the package. The command accepts no version, so find the item with the version of
+this release. Its `id` is the `STAGE_ID`. Inspect its details, then download it into a separate
+directory:
 
 ```sh
-npm stage list fallow-verdict@X.Y.Z --json
+npm stage list fallow-verdict --json
 npm stage view STAGE_ID --json
 mkdir -p /tmp/verdict-stage
 (cd /tmp/verdict-stage && npm stage download STAGE_ID)
