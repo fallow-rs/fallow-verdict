@@ -578,6 +578,22 @@ export const judgeWith = async <Output, Candidate, Built extends BuiltEvidence>(
     }
   };
 
+  /**
+   * Counts the usage of the answered calls. A forced re-judge without its confirmation call is a
+   * failed assessment, because its review must not replace a verdict that is still valid.
+   */
+  const settle = (
+    job: Job<Built>,
+    result: Result<Judged, VerdictError>,
+  ): Result<Judged, VerdictError> => {
+    if (!result.ok) return result;
+    const { record, unconfirmed } = result.data;
+    summary.inputTokens += record.usage?.inputTokens ?? 0;
+    summary.costUsd += record.usage?.costUsd ?? 0;
+    if (unconfirmed === null || !isCurrent(adapter, job.record, job.built, loaded)) return result;
+    return needsConfirmation(adapter, job.record, job.built, loaded) ? result : err(unconfirmed);
+  };
+
   const worker = async (): Promise<void> => {
     while (next < jobs.length && summary.outcome === "done") {
       const job = jobs[next];
@@ -591,15 +607,14 @@ export const judgeWith = async <Output, Candidate, Built extends BuiltEvidence>(
       // Released in full after the job: the unused confirmation share returns to the budget.
       reservedUsd += reserveUsd(job);
       const mayConfirm = (): boolean => timeStop() === null;
-      const result = await judgeOne(adapter, job, engine, loaded, runId, signal, mayConfirm);
+      const judged = await judgeOne(adapter, job, engine, loaded, runId, signal, mayConfirm);
       reservedUsd -= reserveUsd(job);
+      const result = settle(job, judged);
       if (result.ok) {
         const { record, unconfirmed } = result.data;
         if (unconfirmed === null) summary.pending -= 1;
         else endAfter(unconfirmed);
         summary.judged += 1;
-        summary.inputTokens += record.usage?.inputTokens ?? 0;
-        summary.costUsd += record.usage?.costUsd ?? 0;
         await store.writeRecord(record);
         // Counted at emit time, with no await in between, so positions stay in order.
         done += 1;
