@@ -5,7 +5,7 @@ import { evaluate, LABELS_SCHEMA } from "../src/eval/metrics.ts";
 import { judge, refreshVerdicts } from "../src/pipeline/judge.ts";
 import { syncRecords } from "../src/pipeline/scan.ts";
 import { openStore } from "../src/state/store.ts";
-import { verdictError } from "../src/util/errors.ts";
+import { verdictError, type ErrorCode } from "../src/util/errors.ts";
 import { err, ok } from "../src/util/result.ts";
 import { tokensToUsd } from "../src/util/tokens.ts";
 import {
@@ -307,6 +307,73 @@ describe("unconfirmed stored dismissals", () => {
     await judge(loaded, store, engine, { ...judgeOptions, limit: 0 });
 
     expect(engine.calls).toBe(0);
+    expect((await onlyRecord(store)).decision?.rule).toBe("dismissal-unconfirmed");
+  });
+});
+
+/** The first call answers with a dismissal, and the confirmation call ends with this error. */
+const failsToConfirm = (code: ErrorCode): DecisionEngine => {
+  const answering = mockEngine(() => SAFE_MITIGATED);
+  return {
+    id: "unconfirmed",
+    evaluate: (request) =>
+      answering.calls === 0
+        ? answering.evaluate(request)
+        : Promise.resolve(err(verdictError(code, `The engine returned ${code}.`))),
+  };
+};
+
+describe("a forced re-judge without its confirmation call", () => {
+  const rejudge = { ...judgeOptions, rejudge: true };
+
+  it.each([
+    { code: "engine_unavailable", outcome: "error", errors: 1 },
+    { code: "engine_auth_failed", outcome: "error", errors: 1 },
+    { code: "interrupted", outcome: "budget-exhausted", errors: 0 },
+  ] as const)("keeps the confirmed dismissal after $code", async ({ code, outcome, errors }) => {
+    const { loaded, store } = await setup();
+    await judge(
+      loaded,
+      store,
+      mockEngine(() => SAFE_MITIGATED),
+      judgeOptions,
+    );
+    const before = await onlyRecord(store);
+    expect(before.decision?.verdict).toBe("dismissed");
+
+    const result = await judge(loaded, store, failsToConfirm(code), rejudge);
+
+    expect(await onlyRecord(store)).toEqual(before);
+    // The answered first call still costs money, so it counts for the cost limit.
+    expect(result).toMatchObject({
+      ok: true,
+      data: { outcome, errors, judged: 0, pending: 1, inputTokens: 1000 },
+    });
+  });
+
+  it("replaces a stored dismissal that was never confirmed", async () => {
+    const { loaded, store } = await judgedWithoutConfirmation();
+
+    const result = await judge(loaded, store, failsToConfirm("engine_unavailable"), rejudge);
+
+    expect(result).toMatchObject({ ok: true, data: { judged: 1, errors: 0, pending: 1 } });
+    expect((await onlyRecord(store)).decision).toMatchObject({
+      rule: "dismissal-unconfirmed",
+      reason: expect.stringContaining("the second assessment failed (engine_unavailable)"),
+    });
+  });
+
+  it("does not keep the stored verdict when both calls answer", async () => {
+    const { loaded, store } = await setup();
+    await judge(
+      loaded,
+      store,
+      mockEngine(() => SAFE_MITIGATED),
+      judgeOptions,
+    );
+
+    await judge(loaded, store, sequence(SAFE_MITIGATED, VULNERABLE), rejudge);
+
     expect((await onlyRecord(store)).decision?.rule).toBe("dismissal-unconfirmed");
   });
 });

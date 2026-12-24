@@ -9,6 +9,7 @@
 - Exit with 130 when Ctrl-C stops the confirmation call of the last finding. Before, `judge` exited with 0 and `check` exited with 3.
 - Exit with 2 when a confirmation call fails or when the time limit stops the last one. `judge` counts the finding as pending, and the `run` output has a `judge` action. Before, `judge` exited with 0 although the next `judge` assessed the finding again.
 - Exit with 2 when a limit stops `run --rejudge`. Before, `run` printed "Assessment limit reached" and exited with 0 when the earlier verdicts were still current.
+- Keep a verdict that is still valid when the confirmation call of `judge --rejudge` fails or stops. `judge` counts the finding as an error, or as pending after a stop. Before, a review verdict replaced a confirmed dismissal.
 - Give `exit_code` 130 in the JSON error when Ctrl-C stops `check` or `scan`. Before, the field had the value 2, but the process exited with 130.
 
 ## 0.3.0 (2026-12-23)

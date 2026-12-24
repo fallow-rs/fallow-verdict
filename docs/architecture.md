@@ -316,7 +316,8 @@ and backup together if you need to return to an earlier review state.
   earlier error, because it explains why no call can succeed.
 - Ctrl-C and the time limit stop a run in the same way during a first call and during a
   confirmation call. The finding stays pending for the next `judge`.
-- A failed forced re-judge keeps the verdict that is still valid for the current evidence.
+- A forced re-judge fails when its first call or its confirmation call has no answer. It keeps the
+  verdict that is still valid for the current evidence. Run `judge --rejudge` to try again.
 - Error codes are a stable, add-only list (`src/util/errors.ts`).
 
 ## Design decisions
