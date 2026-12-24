@@ -195,7 +195,10 @@ describe("actions in the report output", () => {
     );
   });
 
-  it("is empty when every finding is dismissed or closed", async () => {
+  it.each([
+    { command: "report", argv: ["report", "--quiet", "--no-validate"] },
+    { command: "status", argv: ["status", "--quiet"] },
+  ])("is empty in $command when every finding is dismissed or closed", async ({ argv }) => {
     const root = await makeProject();
     const loaded = makeLoaded(root);
     const store = openStore(loaded.dataDir, "security");
@@ -209,7 +212,7 @@ describe("actions in the report output", () => {
       { rejudge: false, dryRun: false },
     );
     const outcome = await dispatchKind(securityAdapter, {
-      options: optionsFor(["report", "--quiet", "--no-validate"]),
+      options: optionsFor(argv),
       loaded,
       store,
       signal: new AbortController().signal,
