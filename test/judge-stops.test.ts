@@ -217,6 +217,7 @@ describe("the end of a run after the confirmation call of its last finding", () 
     expect(record?.decision).toMatchObject({
       verdict: "needs-human-review",
       rule: "dismissal-unconfirmed",
+      reason: expect.stringContaining("an interruption stopped the second assessment"),
     });
   });
 
