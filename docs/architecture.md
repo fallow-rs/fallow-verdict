@@ -241,6 +241,13 @@ The lock is per kind. The kinds share no files, so a run of one kind cannot chan
 another kind. Thus runs of different kinds do not wait for each other. The security lock at the
 root does not cover `kinds/`, because security never writes there.
 
+The lock is safe under two conditions:
+
+- All processes that use a state directory run on one host and see the process ids of each other.
+  Do not share a state directory between hosts or containers.
+- A process does not pause for more than one hour while it takes the lock. After one hour, another
+  process removes a lock directory that has no owner file.
+
 A record file name is a hash of the finding id only, so two kinds must never share a directory.
 Three guards keep them apart:
 
