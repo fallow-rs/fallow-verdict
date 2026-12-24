@@ -174,10 +174,21 @@ const candidateIds = async <Output, Candidate, Built extends BuiltEvidence>(
 const runReport = async <Output, Candidate, Built extends BuiltEvidence>(
   adapter: Adapter<Output, Candidate, Built>,
   context: Context,
+  /** The assessment of this `run`. Null for `report`, which assesses nothing. */
+  assessment: JudgeSummary | null,
 ): Promise<Outcome> => {
   const { options, loaded, store } = context;
   const refreshed = await refreshVerdictsWith(adapter, loaded, store);
   if (!refreshed.ok) return refreshed;
+  // The report does not count two kinds of missing work of `run`: a verdict without its
+  // confirmation call, which is a review there, and a forced re-judge that a limit stopped.
+  const unconfirmed = assessment === null ? 0 : refreshed.data.unconfirmed;
+  const incomplete = unconfirmed > 0 || assessment?.outcome === "budget-exhausted";
+  if (unconfirmed > 0)
+    progress(
+      options,
+      `Assessment incomplete: ${unconfirmed} pending confirmation. Run judge again to continue.`,
+    );
   const reopened = await reopenChangedClosures(adapter, loaded, store);
   if (!reopened.ok) return reopened;
   const { records, corrupt } = await store.readRecords();
@@ -206,11 +217,10 @@ const runReport = async <Output, Candidate, Built extends BuiltEvidence>(
     notes.length === 0 ? text : `${[text.trimEnd(), "", ...notes].join("\n")}\n`;
   await writeFile(store.reportPath, withNotes(renderMarkdown(report, adapter.report)));
   return ok({
-    exitCode: exitCodeFor(
-      report,
-      options.failOn ?? adapter.failOn?.(loaded) ?? loaded.config.failOn,
-    ),
-    json: { ...report, actions: reportActions(report, options.actions) },
+    exitCode: incomplete
+      ? EXIT.error
+      : exitCodeFor(report, options.failOn ?? adapter.failOn?.(loaded) ?? loaded.config.failOn),
+    json: { ...report, actions: reportActions(report, options.actions, incomplete) },
     human: withNotes(renderHuman(report, adapter.report, options.showDismissed)),
   });
 };
@@ -390,16 +400,22 @@ export const dispatchKind = async <Output, Candidate, Built extends BuiltEvidenc
             verdictError("engine_circuit_open", "Assessment stopped after repeated Jev failures."),
         );
       }
+      // `run` decides this from its report, because a forced re-judge also counts current verdicts.
+      const incomplete = options.command === "judge" && !options.dryRun && judged.data.pending > 0;
       if (judged.data.outcome === "budget-exhausted") {
         progress(
           options,
           "Assessment limit reached. Remaining candidates are pending; run judge again to continue.",
         );
+      } else if (incomplete) {
+        progress(
+          options,
+          `Assessment incomplete: ${judged.data.pending} pending. Run judge again to continue.`,
+        );
       }
       if (options.command === "judge" || options.dryRun) {
-        const incomplete = judged.data.pending > 0;
         return ok({
-          exitCode: !options.dryRun && incomplete ? EXIT.error : EXIT.ok,
+          exitCode: incomplete ? EXIT.error : EXIT.ok,
           json: {
             ...judged.data,
             actions: judgeActions(judged.data, {
@@ -411,8 +427,9 @@ export const dispatchKind = async <Output, Candidate, Built extends BuiltEvidenc
           },
         });
       }
+      return await runReport(adapter, context, judged.data);
     }
-    return await runReport(adapter, context);
+    return await runReport(adapter, context, null);
   } finally {
     await release.data();
   }
@@ -421,9 +438,13 @@ export const dispatchKind = async <Output, Candidate, Built extends BuiltEvidenc
 const dispatch = (context: Context): Promise<Outcome> =>
   kindFor(context.options.analysisKind).use((adapter) => dispatchKind(adapter, context));
 
+const exitCodeOf = (error: VerdictError): number =>
+  error.code === "interrupted" ? EXIT.interrupted : EXIT.error;
+
 const printError = (error: VerdictError, format: CliOptions["format"]): void => {
   if (format === "json") {
-    process.stdout.write(`${JSON.stringify({ error: true, ...error, exit_code: EXIT.error })}\n`);
+    const output = { error: true, ...error, exit_code: exitCodeOf(error) };
+    process.stdout.write(`${JSON.stringify(output)}\n`);
     return;
   }
   process.stderr.write(`Error: ${error.message}\nCode: ${error.code}\n`);
@@ -486,7 +507,7 @@ export const main = async (argv: readonly string[]): Promise<number> => {
 
   if (!outcome.ok) {
     printError(outcome.error, options.format);
-    return outcome.error.code === "interrupted" ? EXIT.interrupted : EXIT.error;
+    return exitCodeOf(outcome.error);
   }
   if (options.format === "json" && outcome.data.json !== undefined) {
     process.stdout.write(`${JSON.stringify(outcome.data.json, null, 2)}\n`);

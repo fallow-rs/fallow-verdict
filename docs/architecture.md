@@ -265,10 +265,11 @@ pending: the first answers map to `dismissed`, and `confirmationAnswers` is abse
 record from before the confirmation rule, a record judged with `confirmDismissals: false`, and a
 record whose second call failed with an engine error or was stopped by a budget or time limit.
 `judge` asks again with a first call and a confirmation call, and the dry-run plan counts the
-record as "to assess". Only a confirmation that disagreed is final for the current evidence,
-because only a disagreement is a signal about the finding. The history keeps each failed attempt
-with the rule `dismissal-unconfirmed`. `report` without `judge` makes no calls and shows the
-review verdict with the rule `dismissal-unconfirmed`.
+record as "to assess". A `judge` or `run` that leaves such a record is incomplete and exits 2, or
+130 after Ctrl-C. Only a confirmation that disagreed is final for the current evidence, because
+only a disagreement is a signal about the finding. The history keeps each failed attempt with the
+rule `dismissal-unconfirmed`. `report` without `judge` makes no calls and shows the review verdict
+with the rule `dismissal-unconfirmed`.
 
 Older records without a question content hash load with `questionHash: null`. They require a
 fresh judgment before their verdict can be reported. Their history remains available. Switching
@@ -309,6 +310,12 @@ and backup together if you need to return to an earlier review state.
   short streak. The run stops with exit code 2 instead of marking every candidate as errored.
   The dismissal confirmation call uses the same engine and breaker. A rejected key or an open
   circuit on that call also stops the run; the record keeps the review verdict.
+- Workers end one by one, so the most serious end is the outcome of the run: an error, then an
+  interruption, then a time or cost limit. Ctrl-C after a rejected key still gives exit code 2.
+- The CLI prints the first engine error. A rejected key or an account without credits replaces an
+  earlier error, because it explains why no call can succeed.
+- Ctrl-C and the time limit stop a run in the same way during a first call and during a
+  confirmation call. The finding stays pending for the next `judge`.
 - A failed forced re-judge keeps the verdict that is still valid for the current evidence.
 - Error codes are a stable, add-only list (`src/util/errors.ts`).
 

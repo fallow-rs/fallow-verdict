@@ -75,6 +75,10 @@ A dry run gives the same arguments without `--dry-run`, after the invocation.
 The `judge` action comes first. The finding actions follow the order of `findings`. Dismissed
 findings and closed findings have no action.
 
+`run` also gives the `judge` action when a limit stopped the assessment or a confirmation call
+failed. The exit code is then 2. The summary counts a finding without its confirmation call in
+`needsHumanReview`, not in `pending`.
+
 Only a person can close a finding. A coding assistant must send a `close` action to the user
 and never run it. Replace `<reason>` with the reason of the person.
 

@@ -42,8 +42,9 @@ The report output of `run` and `report` has an `actions` array. Each action has 
 
 Dismissed and closed findings have no action.
 
-`pending` or `errors` above zero means an incomplete run. Tell the user. A run with incomplete
-assessments exits 2, also with `--fail-on off`.
+A `judge` action means an incomplete run: `pending` or `errors` is above zero, a limit stopped the
+run, or a second call failed. Tell the user. A run with incomplete assessments exits 2, also with
+`--fail-on off`.
 
 ## The check loop
 
