@@ -76,7 +76,7 @@ const EXPECTED: Readonly<Record<(typeof COMMANDS)[number], readonly string[]>> =
   close: ["--config", "--kind", "--cwd", "--format", "--quiet", "--reason"],
 };
 
-describe("help for each command", () => {
+describe.concurrent("help for each command", () => {
   it.each(COMMANDS)("%s --help shows its usage, options and exit codes", async (command) => {
     const result = await runCli([command, "--help"]);
     expect(result.code).toBe(0);
@@ -114,8 +114,13 @@ describe("help for each command", () => {
   });
 
   it("shows the exit code 3 only for check", async () => {
-    for (const command of COMMANDS) {
-      const { stdout } = await runCli([command, "--help"]);
+    const outputs = await Promise.all(
+      COMMANDS.map(async (command) => ({
+        command,
+        stdout: (await runCli([command, "--help"])).stdout,
+      })),
+    );
+    for (const { command, stdout } of outputs) {
       expect(/^ {2}3 {4}/m.test(stdout)).toBe(command === "check");
     }
   });

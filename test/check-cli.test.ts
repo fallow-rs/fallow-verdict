@@ -7,9 +7,11 @@ import { fileURLToPath } from "node:url";
 import { expect, it } from "vitest";
 
 import { checkReportSchema } from "../src/report/check.ts";
+import { resolveFallowBinary } from "./helpers.ts";
 
 const repo = fileURLToPath(new URL("../", import.meta.url));
 const cli = path.join(repo, "bin/fallow-verdict.js");
+const fallowBinary = resolveFallowBinary();
 
 /** Runs the built CLI with no API key, so any Jev request fails. */
 const runCli = (root: string, args: string[]): Promise<{ code: number; data: unknown }> =>
@@ -39,7 +41,7 @@ it("checks and closes findings with the built CLI and real fallow", async () => 
     await cp(path.join(repo, "eval/corpus/package.json"), path.join(root, "package.json"));
     await writeFile(
       path.join(root, "fallow-verdict.config.json"),
-      JSON.stringify({ fallow: { binary: path.join(repo, "node_modules/.bin/fallow") } }),
+      JSON.stringify({ fallow: { binary: fallowBinary } }),
     );
     expect(await runCli(root, ["scan"])).toMatchObject({ code: 0 });
     const candidates = JSON.parse(
