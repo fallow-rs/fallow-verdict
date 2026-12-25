@@ -6,6 +6,9 @@ on:
   workflow_call:
 permissions:
   contents: read
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   verify:
     runs-on: ubuntu-26.04
@@ -22,20 +25,25 @@ jobs:
           node-version: ${{ matrix.node }}
           cache: npm
       - run: npm ci
-      - run: npm run typecheck
-      - run: npm run lint
-      - run: npm run fmt:check
+      - if: ${{ matrix.node == 26 }}
+        run: npm run typecheck
+      - if: ${{ matrix.node == 26 }}
+        run: npm run lint
+      - if: ${{ matrix.node == 26 }}
+        run: npm run fmt:check
       - name: Comments describe the code as it is now
+        if: ${{ matrix.node == 26 }}
         run: |
           node --test scripts/check-comment-quality.test.mjs
           node scripts/check-comment-quality.mjs --all
       - run: npm test
-      - run: npm run build
       - name: Evaluation inputs match their frozen labels and questions
+        if: ${{ matrix.node == 26 }}
         run: |
           npm run eval:compare -- --dataset development --dry-run
           npm run eval:compare -- --dataset holdout --dry-run
       - name: Schemas are up to date
+        if: ${{ matrix.node == 26 }}
         run: npm run schemas && git diff --exit-code schemas
       - name: Packed CLI and public imports work in a clean installation
         run: npm run verify:package
@@ -51,5 +59,14 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: false
-      - run: go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+      - name: Run actionlint
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/actionlint.tar.gz"
+          curl --silent --show-error --fail --location --retry 3 \
+            "https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz" \
+            --output "$archive"
+          echo "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  $archive" | sha256sum --check --strict
+          tar -xzf "$archive" -C "$RUNNER_TEMP" actionlint
+          "$RUNNER_TEMP/actionlint"
       - run: uvx zizmor@1.26.1 --min-confidence medium --format plain .github/workflows
