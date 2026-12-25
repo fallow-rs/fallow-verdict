@@ -35,6 +35,7 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "26.15.1"
+          cache: npm
       - name: Check release source and tag
         env:
           GH_TOKEN: ${{ github.token }}
@@ -58,7 +59,7 @@ jobs:
     uses: ./.github/workflows/release-validation.yml
 
   prepare:
-    needs: validation
+    needs: context
     runs-on: ubuntu-26.04
     timeout-minutes: 15
     permissions:
@@ -94,7 +95,7 @@ jobs:
 
   stage:
     if: ${{ !inputs.dry_run }}
-    needs: prepare
+    needs: [validation, prepare]
     runs-on: ubuntu-26.04
     timeout-minutes: 10
     environment: release
