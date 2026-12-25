@@ -110,7 +110,7 @@ const planFor = async (replay: boolean) => {
   return result.data.estimatedUsd;
 };
 
-describe("mutation kind", () => {
+describe.concurrent("mutation kind", () => {
   it("judges survivors, confirms each proposal with a second call, and writes only the proposal file", async () => {
     const { project, store } = await setup({ mutation: { replay: true } });
     const engine = fakeEngine({
@@ -261,7 +261,7 @@ const checkOf = (project: StubProject, target: string) =>
     engine: () => ok(fakeEngine({ [GAP_ID]: REAL })),
   });
 
-describe("mutation check", () => {
+describe.concurrent("mutation check", () => {
   it("resolves a mutant that a recheck killed, and not on a partial report", async () => {
     const { project } = await setup();
     const tasks = (await readFixture("tasks.json")) as { tasks: { mutant_id: string }[] };

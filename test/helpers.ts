@@ -1,12 +1,72 @@
+import { existsSync } from "node:fs";
 import { mkdtemp, mkdir, writeFile } from "node:fs/promises";
+import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 import { configSchema } from "../src/config/schema.ts";
 import type { LoadedConfig } from "../src/config/load.ts";
 import type { Answer, DecisionEngine } from "../src/engine/types.ts";
 import type { SecurityFinding, SecurityOutput } from "../src/fallow/types.ts";
 import { ok } from "../src/util/result.ts";
+
+const repo = fileURLToPath(new URL("../", import.meta.url));
+let cachedFallowBinary: string | null = null;
+
+/**
+ * Resolves the native Fallow binary directly so integration tests avoid spawning
+ * the Node launcher wrapper on every invocation. Falls back to the npm bin shim.
+ */
+export const resolveFallowBinary = (): string => {
+  if (cachedFallowBinary !== null) return cachedFallowBinary;
+  const fallback = path.join(repo, "node_modules/.bin/fallow");
+  try {
+    const require = createRequire(import.meta.url);
+    const fallowRequire = createRequire(require.resolve("fallow/package.json"));
+    const platformPackage = fallowRequire("./scripts/platform-package.js") as {
+      getPlatformPackageCandidates: (
+        platform: string,
+        arch: string,
+        libcFamily?: string | null,
+      ) => string[];
+      resolveInstalledPlatformPackage: (
+        candidates: string[],
+        resolve?: (id: string) => string,
+      ) => { pkg: string; manifestPath: string } | null;
+    };
+    let libcFamily: string | null | undefined;
+    if (process.platform === "linux") {
+      try {
+        const detectLibc = fallowRequire("detect-libc") as { familySync: () => string | null };
+        libcFamily = detectLibc.familySync();
+      } catch {
+        libcFamily = null;
+      }
+    }
+    const candidates = platformPackage.getPlatformPackageCandidates(
+      process.platform,
+      process.arch,
+      libcFamily,
+    );
+    const resolved = platformPackage.resolveInstalledPlatformPackage(
+      candidates,
+      fallowRequire.resolve,
+    );
+    if (resolved !== null) {
+      const binaryName = process.platform === "win32" ? "fallow.exe" : "fallow";
+      const binaryPath = path.join(path.dirname(resolved.manifestPath), binaryName);
+      if (existsSync(binaryPath)) {
+        cachedFallowBinary = binaryPath;
+        return binaryPath;
+      }
+    }
+  } catch {
+    // Fall back to the npm launcher shim.
+  }
+  cachedFallowBinary = fallback;
+  return fallback;
+};
 
 export const SINK_FILE = "src/routes/user.ts";
 

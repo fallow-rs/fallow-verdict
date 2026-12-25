@@ -32,13 +32,14 @@ import { err, ok } from "../src/util/result.ts";
 import { renderCheckHuman } from "../src/report/check.ts";
 import { confirmationBoundLine } from "../src/report/render.ts";
 import { sharedReviewKeys, toSimilarCodeVerdicts } from "../src/verdicts/similar-code.ts";
+import { resolveFallowBinary } from "./helpers.ts";
 
 /** Tests that run the real `fallow similar-code inspect` once for each pair. */
 const INSPECT_TIMEOUT = { timeout: 60_000 };
 
 const repo = fileURLToPath(new URL("../", import.meta.url));
 const evalDir = path.join(repo, "eval/similar-code");
-const realFallow = path.join(repo, "node_modules/.bin/fallow");
+const realFallow = resolveFallowBinary();
 const KIND = "similar-code";
 const POLICY = configSchema.parse({}).similarCode.policy;
 
@@ -79,28 +80,41 @@ const corpus = async (
   const argsLog = path.join(root, ".args.log");
   const inspectLog = path.join(root, ".inspect.log");
   await writeFile(discoveryFile, JSON.stringify(discovery));
-  const binary = path.join(root, ".fallow-stub.mjs");
-  await writeFile(
-    binary,
-    [
-      "#!/usr/bin/env node",
-      'import { appendFileSync, readFileSync } from "node:fs";',
-      'import { spawnSync } from "node:child_process";',
-      "const args = process.argv.slice(2);",
-      'if (args[0] === "similar-code" && args[1] !== "inspect" && args[1] !== "review") {',
-      `  appendFileSync(${JSON.stringify(argsLog)}, JSON.stringify(args) + "\\n");`,
-      `  process.stdout.write(readFileSync(${JSON.stringify(discoveryFile)}, "utf8"));`,
-      "  process.exit(0);",
-      "}",
-      `if (args[1] === "inspect") appendFileSync(${JSON.stringify(inspectLog)}, args[2] + "\\n");`,
-      `const child = spawnSync(${JSON.stringify(realFallow)}, args, { encoding: "utf8" });`,
-      "process.stdout.write(child.stdout ?? '');",
-      "process.stderr.write(child.stderr ?? '');",
-      "process.exit(child.status ?? 2);",
-      "",
-    ].join("\n"),
-    { mode: 0o755 },
+  const binary = path.join(
+    root,
+    process.platform === "win32" ? ".fallow-stub.mjs" : ".fallow-stub.sh",
   );
+  const script =
+    process.platform === "win32"
+      ? [
+          "#!/usr/bin/env node",
+          'import { appendFileSync, readFileSync } from "node:fs";',
+          'import { spawnSync } from "node:child_process";',
+          "const args = process.argv.slice(2);",
+          'if (args[0] === "similar-code" && args[1] !== "inspect" && args[1] !== "review") {',
+          `  appendFileSync(${JSON.stringify(argsLog)}, JSON.stringify(args) + "\\n");`,
+          `  process.stdout.write(readFileSync(${JSON.stringify(discoveryFile)}, "utf8"));`,
+          "  process.exit(0);",
+          "}",
+          `if (args[1] === "inspect") appendFileSync(${JSON.stringify(inspectLog)}, args[2] + "\\n");`,
+          `const child = spawnSync(${JSON.stringify(realFallow)}, args, { encoding: "utf8" });`,
+          "process.stdout.write(child.stdout ?? '');",
+          "process.stderr.write(child.stderr ?? '');",
+          "process.exit(child.status ?? 2);",
+          "",
+        ].join("\n")
+      : [
+          "#!/bin/sh",
+          'if [ "$1" = "similar-code" ] && [ "$2" != "inspect" ] && [ "$2" != "review" ]; then',
+          `  printf '%s\\n' "$*" >> ${JSON.stringify(argsLog)}`,
+          `  cat ${JSON.stringify(discoveryFile)}`,
+          "  exit 0",
+          "fi",
+          `if [ "$2" = "inspect" ]; then printf '%s\\n' "$3" >> ${JSON.stringify(inspectLog)}; fi`,
+          `exec ${JSON.stringify(realFallow)} "$@"`,
+          "",
+        ].join("\n");
+  await writeFile(binary, script, { mode: 0o755 });
   const loaded: LoadedConfig = {
     config: configSchema.parse({ ...config, fallow: { binary } }),
     root,
@@ -182,7 +196,80 @@ const idOf = (output: SimilarCodeOutput, left: string, right: string): string =>
   return found.candidate_id;
 };
 
-describe("similar-code discovery", () => {
+const checkOptions = (target: string, cwd: string): CheckOptions => ({
+  target,
+  cwd,
+  dryRun: true,
+  engine: () =>
+    ok({ id: "unused", evaluate: () => Promise.reject(new Error("no call")) } as DecisionEngine),
+});
+
+const lines = async (file: string): Promise<string[]> => {
+  try {
+    return (await readFile(file, "utf8")).split("\n").filter((line) => line.length > 0);
+  } catch {
+    return [];
+  }
+};
+
+/** Only the sumPrices~totalCost pair, which the stub answers call a survivor. */
+const survivorOnly = async (): Promise<SimilarCodeOutput> => {
+  const output = await recorded();
+  const id = idOf(output, "sumPrices", "totalCost");
+  return {
+    ...output,
+    candidates: output.candidates.filter((candidate) => candidate.candidate_id === id),
+  };
+};
+
+const SAFE_MERGE = answers(0.97, 0.96, 0.97, "same-responsibility");
+
+/** Answers from `sets` in order; the last one repeats. A string entry is an engine error. */
+const sequenceEngine = (
+  sets: readonly (Record<string, Answer> | "fail")[],
+): DecisionEngine & { calls: number } => {
+  const engine = {
+    id: "sequence",
+    calls: 0,
+    evaluate: () => {
+      const set = sets[Math.min(engine.calls, sets.length - 1)];
+      engine.calls += 1;
+      if (set === undefined || set === "fail")
+        return Promise.resolve(
+          err(verdictError("engine_unavailable", "The engine is unavailable.")),
+        );
+      return Promise.resolve(ok({ model: "seq-1", answers: set, inputTokens: 900, latencyMs: 1 }));
+    },
+  };
+  return engine;
+};
+
+const never = (): never => {
+  throw new Error("Missing test data");
+};
+
+const configured = (config: Record<string, unknown> = {}): LoadedConfig => ({
+  config: configSchema.parse(config),
+  root: "/project",
+  dataDir: "/project/.fallow-verdict",
+  configPath: null,
+});
+
+const confirmedFor = (kind: "security" | "review" | "similar-code", config = {}): string[] =>
+  kindFor(kind).use((adapter) => [...confirmedVerdicts(adapter, configured(config))].toSorted());
+
+const boundLine = (kind: "security" | "review" | "similar-code", usd: number): string | null =>
+  kindFor(kind).use((adapter) => confirmationBoundLine(adapter.report, usd));
+
+const sharedDiscovery = async (): Promise<SimilarCodeOutput> => {
+  const parsed = parseSimilarCodeOutput(
+    await readJson(path.join(repo, "test/fixtures/similar-code/shared-key-discovery.json")),
+  );
+  if (!parsed.ok) throw new Error(parsed.error.message);
+  return parsed.data;
+};
+
+describe.concurrent("similar-code discovery", () => {
   it("is registered as a kind", () => {
     expect(kindFor(KIND).kind).toBe(KIND);
   });
@@ -264,14 +351,14 @@ describe("similar-code discovery", () => {
 
   it("passes a file scope to Fallow and filters a directory scope locally", async () => {
     const output = await recorded();
-    const { root, argsLog } = await corpus(output);
-    const binary = path.join(root, ".fallow-stub.mjs");
+    const { root, loaded, argsLog } = await corpus(output);
+    const binary = loaded.config.fallow.binary;
     const byFile = await runSimilarCodeScan({ root, binary, paths: ["src/index.ts"] });
     const byDirectory = await runSimilarCodeScan({ root, binary, paths: ["src"] });
     const calls = (await readFile(argsLog, "utf8"))
       .trim()
       .split("\n")
-      .map((line) => JSON.parse(line) as string[]);
+      .map((line) => (line.startsWith("[") ? (JSON.parse(line) as string[]) : line.split(" ")));
     expect(calls[0]).toEqual(expect.arrayContaining(["--file", "src/index.ts"]));
     expect(calls[1]).not.toContain("--file");
     expect(byFile.ok && byDirectory.ok).toBe(true);
@@ -295,7 +382,7 @@ describe("similar-code discovery", () => {
   });
 });
 
-describe("similar-code packets", INSPECT_TIMEOUT, () => {
+describe.concurrent("similar-code packets", INSPECT_TIMEOUT, () => {
   it("inspects a pair against the stored snapshot with the real Fallow binary", async () => {
     const output = await recorded();
     const { loaded } = await corpus(output);
@@ -416,7 +503,10 @@ describe("similar-code policy", () => {
       false,
       POLICY,
     );
-    expect(decision.kindData).toMatchObject({ behaviorally_equivalent: null, refactor_safe: null });
+    expect(decision.kindData).toMatchObject({
+      behaviorally_equivalent: null,
+      refactor_safe: null,
+    });
     expect(decision.verdict).toBe("needs-human-review");
     // A negative answer needs no prerequisite.
     expect(
@@ -445,7 +535,11 @@ describe("similar-code policy", () => {
     }).similarCode.policy;
     expect(
       decideSimilarCode(answers(0.97, 0.96, 0.97, "same-responsibility"), false, strict).kindData,
-    ).toMatchObject({ candidate_worthy: null, behaviorally_equivalent: null, refactor_safe: null });
+    ).toMatchObject({
+      candidate_worthy: null,
+      behaviorally_equivalent: null,
+      refactor_safe: null,
+    });
     expect(
       decideSimilarCode(answers(0.97, 0.96, 0.97, "same-responsibility", 0.5), false, POLICY)
         .kindData,
@@ -490,7 +584,7 @@ describe("similar-code policy", () => {
   });
 });
 
-describe("similar-code pipeline", INSPECT_TIMEOUT, () => {
+describe.concurrent("similar-code pipeline", INSPECT_TIMEOUT, () => {
   it("judges the corpus, writes one Fallow verdict per candidate and passes the Fallow join", async () => {
     const output = await recorded();
     const { loaded, store } = await corpus(output);
@@ -649,15 +743,7 @@ describe("similar-code pipeline", INSPECT_TIMEOUT, () => {
   });
 });
 
-const checkOptions = (target: string, cwd: string): CheckOptions => ({
-  target,
-  cwd,
-  dryRun: true,
-  engine: () =>
-    ok({ id: "unused", evaluate: () => Promise.reject(new Error("no call")) } as DecisionEngine),
-});
-
-describe("similar-code check", INSPECT_TIMEOUT, () => {
+describe.concurrent("similar-code check", INSPECT_TIMEOUT, () => {
   it("resolves a pair only when a complete discovery no longer reports it", async () => {
     const output = await recorded();
     const { loaded, store, root } = await corpus(output);
@@ -796,47 +882,7 @@ describe("similar-code evaluation corpus", () => {
   });
 });
 
-const lines = async (file: string): Promise<string[]> => {
-  try {
-    return (await readFile(file, "utf8")).split("\n").filter((line) => line.length > 0);
-  } catch {
-    return [];
-  }
-};
-
-/** Only the sumPrices~totalCost pair, which the stub answers call a survivor. */
-const survivorOnly = async (): Promise<SimilarCodeOutput> => {
-  const output = await recorded();
-  const id = idOf(output, "sumPrices", "totalCost");
-  return {
-    ...output,
-    candidates: output.candidates.filter((candidate) => candidate.candidate_id === id),
-  };
-};
-
-const SAFE_MERGE = answers(0.97, 0.96, 0.97, "same-responsibility");
-
-/** Answers from `sets` in order; the last one repeats. A string entry is an engine error. */
-const sequenceEngine = (
-  sets: readonly (Record<string, Answer> | "fail")[],
-): DecisionEngine & { calls: number } => {
-  const engine = {
-    id: "sequence",
-    calls: 0,
-    evaluate: () => {
-      const set = sets[Math.min(engine.calls, sets.length - 1)];
-      engine.calls += 1;
-      if (set === undefined || set === "fail")
-        return Promise.resolve(
-          err(verdictError("engine_unavailable", "The engine is unavailable.")),
-        );
-      return Promise.resolve(ok({ model: "seq-1", answers: set, inputTokens: 900, latencyMs: 1 }));
-    },
-  };
-  return engine;
-};
-
-describe("similar-code survivor agreement", INSPECT_TIMEOUT, () => {
+describe.concurrent("similar-code survivor agreement", INSPECT_TIMEOUT, () => {
   it("keeps a survivor when the second call agrees", async () => {
     const output = await survivorOnly();
     const { loaded, store } = await corpus(output);
@@ -940,7 +986,7 @@ describe("similar-code survivor agreement", INSPECT_TIMEOUT, () => {
   });
 });
 
-describe("similar-code inspect cache", INSPECT_TIMEOUT, () => {
+describe.concurrent("similar-code inspect cache", INSPECT_TIMEOUT, () => {
   it("reuses inspect output across judge and report, and a new scan clears it", async () => {
     const output = await survivorOnly();
     const { loaded, store, root, inspectLog } = await corpus(output);
@@ -1003,20 +1049,6 @@ describe("similar-code inspect cache", INSPECT_TIMEOUT, () => {
   });
 });
 
-const never = (): never => {
-  throw new Error("Missing test data");
-};
-
-const configured = (config: Record<string, unknown> = {}): LoadedConfig => ({
-  config: configSchema.parse(config),
-  root: "/project",
-  dataDir: "/project/.fallow-verdict",
-  configPath: null,
-});
-
-const confirmedFor = (kind: "security" | "review" | "similar-code", config = {}): string[] =>
-  kindFor(kind).use((adapter) => [...confirmedVerdicts(adapter, configured(config))].toSorted());
-
 describe("confirmed verdicts for each kind", () => {
   it("confirms similar-code dismissals and survivors, security dismissals, and nothing for review", () => {
     expect(confirmedFor("security")).toEqual(["dismissed"]);
@@ -1031,9 +1063,6 @@ describe("confirmed verdicts for each kind", () => {
     expect(confirmedFor("review", { review: { confirmDismissals: true } })).toEqual(["dismissed"]);
   });
 });
-
-const boundLine = (kind: "security" | "review" | "similar-code", usd: number): string | null =>
-  kindFor(kind).use((adapter) => confirmationBoundLine(adapter.report, usd));
 
 describe("confirmation bound wording", INSPECT_TIMEOUT, () => {
   it("names the confirmation calls of each kind, and review shows no line", () => {
@@ -1065,15 +1094,7 @@ describe("confirmation bound wording", INSPECT_TIMEOUT, () => {
   });
 });
 
-const sharedDiscovery = async (): Promise<SimilarCodeOutput> => {
-  const parsed = parseSimilarCodeOutput(
-    await readJson(path.join(repo, "test/fixtures/similar-code/shared-key-discovery.json")),
-  );
-  if (!parsed.ok) throw new Error(parsed.error.message);
-  return parsed.data;
-};
-
-describe("shared review keys", INSPECT_TIMEOUT, () => {
+describe.concurrent("shared review keys", INSPECT_TIMEOUT, () => {
   it("exports one verdict for each review key and passes the Fallow join with a note", async () => {
     const output = await sharedDiscovery();
     const shared = sharedReviewKeys(output);
@@ -1150,7 +1171,7 @@ describe("shared review keys", INSPECT_TIMEOUT, () => {
   });
 });
 
-describe("inspect context", INSPECT_TIMEOUT, () => {
+describe.concurrent("inspect context", INSPECT_TIMEOUT, () => {
   it("rebuilds and changes the fingerprint when a context file changes", async () => {
     const output = await survivorOnly();
     const { loaded, store, root, inspectLog } = await corpus(output);

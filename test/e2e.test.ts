@@ -12,9 +12,11 @@ import { expect, it } from "vitest";
 import { invocationFor } from "../src/cli/args.ts";
 import { recordSchema } from "../src/state/schema.ts";
 import { openStore } from "../src/state/store.ts";
+import { resolveFallowBinary } from "./helpers.ts";
 
 const repo = fileURLToPath(new URL("../", import.meta.url));
 const cli = path.join(repo, "bin/fallow-verdict.js");
+const fallowBinary = resolveFallowBinary();
 
 /** The body of a Jev response whose answers map to a dismissal. */
 const DISMISSAL = JSON.stringify({
@@ -66,7 +68,7 @@ const runCli = (
     );
   });
 
-it("runs the built CLI with real fallow, resumes, rejects stale verdicts and exposes provider failures", async () => {
+it.concurrent("runs the built CLI with real fallow, resumes, rejects stale verdicts and exposes provider failures", async () => {
   const root = await mkdtemp(path.join(tmpdir(), "verdict-e2e-"));
   let calls = 0;
   let rejectRequests = false;
@@ -89,7 +91,7 @@ it("runs the built CLI with real fallow, resumes, rejects stale verdicts and exp
     await writeFile(
       path.join(root, "fallow-verdict.config.json"),
       JSON.stringify({
-        fallow: { binary: path.join(repo, "node_modules/.bin/fallow") },
+        fallow: { binary: fallowBinary },
         engine: { baseUrl: `http://127.0.0.1:${address.port}/v1` },
       }),
     );
@@ -181,7 +183,7 @@ const withJev = async (
     await writeFile(
       path.join(root, "fallow-verdict.config.json"),
       JSON.stringify({
-        fallow: { binary: path.join(repo, "node_modules/.bin/fallow") },
+        fallow: { binary: fallowBinary },
         engine: { baseUrl: `http://127.0.0.1:${address.port}/v1` },
       }),
     );
@@ -193,7 +195,7 @@ const withJev = async (
   }
 };
 
-it("exits 2 and still writes the report when a confirmation call fails, then finishes the work", async () => {
+it.concurrent("exits 2 and still writes the report when a confirmation call fails, then finishes the work", async () => {
   await withJev(
     (call, response) => {
       // The confirmation call of the first `run`, and the one of `judge`.
@@ -231,7 +233,7 @@ it("exits 2 and still writes the report when a confirmation call fails, then fin
   );
 }, 30_000);
 
-it("exits 130 when Ctrl-C stops the last confirmation call", async () => {
+it.concurrent("exits 130 when Ctrl-C stops the last confirmation call", async () => {
   let command: ChildProcess | undefined;
   await withJev(
     (call, response) => {
@@ -248,7 +250,7 @@ it("exits 130 when Ctrl-C stops the last confirmation call", async () => {
   );
 }, 30_000);
 
-it("gives the exit code 130 in the JSON error when Ctrl-C stops check", async () => {
+it.concurrent("gives the exit code 130 in the JSON error when Ctrl-C stops check", async () => {
   let command: ChildProcess | undefined;
   await withJev(
     () => command?.kill("SIGINT"),
@@ -285,7 +287,7 @@ const normalizedState = async (dataDir: string): Promise<Record<string, unknown>
   return state;
 };
 
-it("gives the same output and state for run --dry-run with and without --kind security", async () => {
+it.concurrent("gives the same output and state for run --dry-run with and without --kind security", async () => {
   const results = [];
   for (const args of [
     ["run", "--dry-run"],
@@ -297,7 +299,7 @@ it("gives the same output and state for run --dry-run with and without --kind se
       await cp(path.join(repo, "eval/corpus/package.json"), path.join(root, "package.json"));
       await writeFile(
         path.join(root, "fallow-verdict.config.json"),
-        JSON.stringify({ fallow: { binary: path.join(repo, "node_modules/.bin/fallow") } }),
+        JSON.stringify({ fallow: { binary: fallowBinary } }),
       );
       const result = await runCli(root, args);
       // The actions repeat the arguments and the temporary directory, so they differ on purpose.

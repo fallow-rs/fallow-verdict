@@ -1,7 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { chmod, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 
 import { describe, expect, it } from "vitest";
 
@@ -29,10 +28,9 @@ import {
 } from "../src/review/units.ts";
 import { openStore, type Store } from "../src/state/store.ts";
 import { ok } from "../src/util/result.ts";
-import { makeLoaded, makeProject } from "./helpers.ts";
+import { makeLoaded, makeProject, resolveFallowBinary } from "./helpers.ts";
 
-const repo = fileURLToPath(new URL("../", import.meta.url));
-const FALLOW = path.join(repo, "node_modules/.bin/fallow");
+const FALLOW = resolveFallowBinary();
 
 /** One function above the default complexity thresholds of Fallow health. */
 const HOT_SOURCE = [
@@ -557,7 +555,7 @@ describe("review policy", () => {
   });
 });
 
-describe("review mode in the pipeline", () => {
+describe.concurrent("review mode in the pipeline", () => {
   it("is advisory: survivors do not fail the report unless failOn is set for review", async () => {
     const loaded = await reviewLoaded();
     const store = await scanned(loaded);
