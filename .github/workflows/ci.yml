@@ -10,33 +10,6 @@ concurrency:
   group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
-  checks:
-    name: Static checks
-    runs-on: ubuntu-26.04
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: 26
-          cache: npm
-      - run: npm ci
-      - run: npm run typecheck
-      - run: npm run lint
-      - run: npm run fmt:check
-      - name: Comments describe the code as it is now
-        run: |
-          node --test scripts/check-comment-quality.test.mjs
-          node scripts/check-comment-quality.mjs --all
-      - name: Evaluation inputs match their frozen labels and questions
-        run: |
-          npm run eval:compare -- --dataset development --dry-run
-          npm run eval:compare -- --dataset holdout --dry-run
-      - name: Schemas are up to date
-        run: npm run schemas && git diff --exit-code schemas
-
   verify:
     runs-on: ubuntu-26.04
     timeout-minutes: 10
@@ -52,7 +25,26 @@ jobs:
           node-version: ${{ matrix.node }}
           cache: npm
       - run: npm ci
+      - if: ${{ matrix.node == 26 }}
+        run: npm run typecheck
+      - if: ${{ matrix.node == 26 }}
+        run: npm run lint
+      - if: ${{ matrix.node == 26 }}
+        run: npm run fmt:check
+      - name: Comments describe the code as it is now
+        if: ${{ matrix.node == 26 }}
+        run: |
+          node --test scripts/check-comment-quality.test.mjs
+          node scripts/check-comment-quality.mjs --all
       - run: npm test
+      - name: Evaluation inputs match their frozen labels and questions
+        if: ${{ matrix.node == 26 }}
+        run: |
+          npm run eval:compare -- --dataset development --dry-run
+          npm run eval:compare -- --dataset holdout --dry-run
+      - name: Schemas are up to date
+        if: ${{ matrix.node == 26 }}
+        run: npm run schemas && git diff --exit-code schemas
       - name: Packed CLI and public imports work in a clean installation
         run: npm run verify:package
 
