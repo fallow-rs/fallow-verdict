@@ -69,7 +69,7 @@
   "devDependencies": {
     "@types/node": "^26.6.6",
     "fallow": "^3.58.0",
-    "oxfmt": "^0.83.0",
+    "oxfmt": "^0.84.0",
     "oxlint": "^1.90.0",
     "typescript": "^7.0.2",
     "vitest": "^5.1.0"
